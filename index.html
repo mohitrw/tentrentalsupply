@@ -458,8 +458,8 @@
         </div>
       </section>
 
-      <!-- Section 6 & 7: Enquiry ("Have an Event in Mind?") + Overlapping Tall Map -->
-      <section class="enquiry-map-section" id="enquiry" aria-labelledby="enquiryHeading">
+      <!-- Section 6: Enquiry ("Have an Event in Mind?") — separate so it never pins -->
+      <section class="enquiry-section" id="enquiry" aria-labelledby="enquiryHeading">
         <div class="enquiry-heading-wrap reveal">
           <h2 class="enquiry-heading" id="enquiryHeading">
             <span class="enquiry-heading-sharp">Have an Event in<br />Mind?</span>
@@ -492,10 +492,13 @@
             </button>
           </div>
         </form>
+      </section>
 
-        <!-- Tall rounded Google Maps card overlapping the bottom edge of the card -->
-        <div class="map-section" id="mapSection" aria-label="Our Location">
-          <div class="map-card reveal" style="--reveal-delay: 140ms">
+      <!-- Sticky Map + Footer Slide-Over Reveal Stage (PRD 4.8) -->
+      <div class="map-footer-stage" id="mapFooterStage">
+        <!-- Section 7: Tall rounded Google Maps card (pins at bottom of viewport) -->
+        <section class="map-section" id="mapSection" aria-label="Our Location">
+          <div class="map-card reveal" style="--reveal-delay: 100ms">
             <iframe
               class="map-iframe"
               title="Shiv Shankar Tent House location on Google Maps"
@@ -504,6 +507,23 @@
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
+
+            <!-- Sleek rounded pill matching "Find us" over cropped top-left corner -->
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=25.2229095,75.8303334"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-open-btn"
+              id="mapOpenBtn"
+              aria-label="Open Shiv Shankar Tent House in Google Maps"
+            >
+              <span>Open in Maps</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 5h5v5"/>
+                <path d="M10 14L19 5"/>
+                <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>
+              </svg>
+            </a>
 
             <button
               type="button"
@@ -521,16 +541,121 @@
           </div>
 
           <p class="enquiry-status" id="enquiryStatus" role="status" aria-live="polite"></p>
-        </div>
-      </section>
+        </section>
 
-      <!-- Temporary dark surface below map for upcoming Footer & reveal effect -->
-      <section class="next-section-preview" aria-label="Footer placeholder">
-        <p class="next-section-label reveal">Footer — Next</p>
-        <p class="next-section-note reveal" style="--reveal-delay: 100ms">
-          Contact block, footer reveal effect, and closing tent illustration will continue right here.
-        </p>
-      </section>
+        <!-- Section 8: Footer (slides up OVER the pinned map and floating buttons) -->
+        <footer class="site-footer" id="siteFooter">
+          <!-- Contact Block (#0F0F0F) -->
+          <div class="footer-contact">
+            <h2 class="footer-heading">
+              Let&rsquo;s Plan Your Next<br />
+              <span class="footer-heading-row">
+                <span>Event</span>
+                <!-- Exact supplied Illustrations/Icons/confetti.svg -->
+                <svg class="footer-confetti-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M22 6c7-1 12 4 11 17"/><path d="M33 33l5-5-1-5 8-2-1-7 7-2V7h8"/><path d="M40 39c7-5 17-3 16 8"/></g>
+                  <circle cx="9" cy="13" r="3"/><circle cx="50" cy="58" r="3"/>
+                  <path d="M42 1l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M6 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M58 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/>
+                </svg>
+              </span>
+            </h2>
+
+            <div class="footer-info-list">
+              <a href="mailto:tentrentalsupply@gmail.com" class="footer-info-link" id="footerEmailLink">
+                <!-- Exact supplied Illustrations/Icons/email.svg -->
+                <svg class="footer-info-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><rect x="6" y="12" width="52" height="40" rx="3"/><path d="M8 15l24 20 24-20"/></g>
+                </svg>
+                <span id="footerEmailText">tentrentalsupply@gmail.com</span>
+              </a>
+
+              <a href="tel:+910000000000" class="footer-info-link" id="footerPhoneLink">
+                <!-- Exact supplied Illustrations/Icons/phone.svg -->
+                <svg class="footer-info-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path transform="translate(2.5 1) scale(.93)" d="M17.500 5c2-.8 4 0 5 2l6 12c.8 1.800.4 3.600-1 5l-5 4.500c3.500 8 10 14.500 18 18.500l4.800-5.200c1.300-1.400 3.300-1.800 5-1l11.500 5.700c2 1 2.800 3.100 2 5.200-2 5.500-6.500 9.300-12 9.300C28 61 3 36 3 17.500c0-5.500 6-10 14.500-12.500Z"/>
+                </svg>
+                <span id="footerPhoneText">+91 00000 00000</span>
+              </a>
+            </div>
+
+            <div class="footer-cta-row">
+              <button
+                type="button"
+                class="footer-btn footer-btn--whatsapp"
+                id="footerWhatsappBtn"
+                aria-haspopup="dialog"
+                aria-controls="whatsappModal"
+              >
+                <img src="./Illustrations/Icons/whatsapp.svg" alt="" class="footer-btn-wp-icon" width="16" height="16" />
+                <span>Msg On WhatsApp</span>
+              </button>
+
+              <a href="tel:+910000000000" class="footer-btn footer-btn--call" id="footerCallBtn">
+                <svg class="footer-btn-phone-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path transform="translate(2.5 1) scale(.93)" d="M17.500 5c2-.8 4 0 5 2l6 12c.8 1.800.4 3.600-1 5l-5 4.500c3.500 8 10 14.500 18 18.500l4.800-5.200c1.300-1.400 3.300-1.800 5-1l11.500 5.700c2 1 2.800 3.100 2 5.200-2 5.500-6.500 9.300-12 9.300C28 61 3 36 3 17.500c0-5.500 6-10 14.500-12.500Z"/>
+                </svg>
+                <span>Call Now</span>
+              </a>
+            </div>
+
+            <!-- Decorative subtle dark-grey lines echoing the Figma design -->
+            <div class="footer-deco-lines" aria-hidden="true">
+              <span class="footer-deco-line footer-deco-line--1"></span>
+              <span class="footer-deco-line footer-deco-line--2"></span>
+              <span class="footer-deco-line footer-deco-line--3"></span>
+            </div>
+          </div>
+
+          <!-- Closing Illustration Block (#F5F5F5) -->
+          <div class="footer-brand-art" aria-label="Shiv Shankar Tent House">
+            <div class="stars-layer" id="footerArtStars" aria-hidden="true"></div>
+            <span class="footer-streak footer-streak--1" aria-hidden="true"></span>
+            <span class="footer-streak footer-streak--2" aria-hidden="true"></span>
+
+            <span class="footer-script-shiv" aria-hidden="true">Shiv</span>
+
+            <!-- Exact supplied Illustrations/Footer Tent Illustration.svg -->
+            <svg class="footer-tent-svg" viewBox="0 0 139 79" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.1897 44.5039C34.0041 22.022 38.8512 6.46979 39.2979 1.50391C67.7103 10.7134 80.2859 5.34118 83.1897 1.50391" stroke-width="2" stroke="black"/>
+              <path d="M83.1897 1.50391C67.5676 39.3128 60.0708 52.591 58.2751 54.5039L16.1897 52.1408L20.5666 44.0389" stroke-width="2" stroke="black"/>
+              <path d="M18.1897 44.5039C46.8261 49.7116 60.1215 48.7403 63.1897 47.6037" stroke-width="2" stroke="black"/>
+              <path d="M83.5208 1.50391C97.5712 39.5829 106.488 51.3532 109.19 52.4784L58.1897 54.5039" stroke-width="2" stroke="black"/>
+              <path d="M69.1897 54.5039C67.1533 49.1976 63.6745 48.3132 62.1897 48.5343" stroke-width="2" stroke="black"/>
+              <path d="M84.1897 1.50391V53.5039" stroke-width="2" stroke="black"/>
+              <path d="M84.1897 1.50391C88.341 37.4723 93.9194 42.6618 96.1897 40.7605C91.26 48.2763 92.1897 51.721 93.2708 52.5039" stroke-width="2" stroke="black"/>
+              <path d="M84.1897 1.50391C79.0005 36.3507 74.0275 43.0364 72.1897 42.0234C78.1573 50.3974 77.487 53.1662 76.4059 53.5039" stroke-width="2" stroke="black"/>
+              <path d="M39.1897 0.503906C16.3276 39.6934 3.66383 50.8329 0.189697 51.5039" stroke-width="2" stroke="black"/>
+              <path d="M1.1897 46.5039V50.5039" stroke-width="2" stroke="black"/>
+              <path d="M84.1897 2.50391C106.654 41.9579 118.216 50.9328 121.19 50.4885" stroke-width="2" stroke="black"/>
+              <path d="M116.19 43.5039L113.19 53.5039" stroke-width="2" stroke="black"/>
+              <path d="M116.19 50.4831H134.387C136.343 49.6886 136.651 48.1659 136.56 47.5039C137.212 50.9465 138.19 50.4831 138.19 50.4831" stroke-width="2" stroke="black"/>
+              <path d="M93.1897 66.5039H116.19" stroke-width="2" stroke="black"/>
+              <path d="M44.1897 77.5039H67.1897" stroke-width="2" stroke="black"/>
+              <path d="M16.1897 64.5039H63.1897" stroke-width="2" stroke="black"/>
+            </svg>
+
+            <!-- Exact supplied Illustrations/Tree Illustration.svg (black stroke for light block) -->
+            <svg class="footer-tree-svg" viewBox="0 0 61 117" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M35 115.665C37.08 114.681 36.8571 114.128 36.8571 114.128C36.8571 116.341 37.8476 116.279 38.3429 115.972H48" stroke="black" stroke-width="1.3"/>
+              <path d="M35 0.12793C28.4857 24.7606 24.2857 30.3856 23 30.119H32.4286" stroke="black" stroke-width="1.3"/>
+              <path d="M35 0.12793C40.9714 24.7606 44.8214 30.3856 46 30.119H37.3571" stroke="black" stroke-width="1.3"/>
+              <path d="M30 30.1279C21.3143 58.045 15.7143 64.42 14 64.1178H26.5714" stroke="black" stroke-width="1.3"/>
+              <path d="M41 30.1279C48.6 58.045 53.5 64.42 55 64.1178H44" stroke="black" stroke-width="1.3"/>
+              <path d="M23.1148 64.1279C17.541 80.6901 12.0492 83.8447 10 83.3518C38.8525 88.3796 55.3552 85.4467 60 83.3518C49.5082 73.8878 48.2514 66.5925 48.9344 64.1279" stroke="black" stroke-width="1.3"/>
+              <path d="M32 86.1279V114.128" stroke="black" stroke-width="1.3"/>
+              <path d="M37 89.1279V114.128" stroke="black" stroke-width="1.3"/>
+              <path d="M0 116.093H28.9506C32.0617 114.769 32.5514 112.231 32.4074 111.128C33.4444 116.866 35 116.093 35 116.093" stroke="black" stroke-width="1.3"/>
+            </svg>
+
+            <span class="footer-script-shankar" aria-hidden="true">Shankar</span>
+
+            <!-- Ground accent lines echoing the closing artwork -->
+            <span class="footer-ground-line footer-ground-line--left" aria-hidden="true"></span>
+            <span class="footer-ground-line footer-ground-line--right" aria-hidden="true"></span>
+          </div>
+        </footer>
+      </div>
     </main>
   </div>
 

@@ -20,6 +20,15 @@
   const whatsappModalClose = document.getElementById("whatsappModalClose");
   const whatsappContinueLink = document.getElementById("whatsappContinueLink");
   const mapPopupBtn = document.getElementById("mapPopupBtn");
+  const mapOpenBtn = document.getElementById("mapOpenBtn");
+  const mapSection = document.getElementById("mapSection");
+  const siteFooter = document.getElementById("siteFooter");
+  const footerEmailLink = document.getElementById("footerEmailLink");
+  const footerEmailText = document.getElementById("footerEmailText");
+  const footerPhoneLink = document.getElementById("footerPhoneLink");
+  const footerPhoneText = document.getElementById("footerPhoneText");
+  const footerCallBtn = document.getElementById("footerCallBtn");
+  const footerWhatsappBtn = document.getElementById("footerWhatsappBtn");
   const mapModal = document.getElementById("mapModal");
   const mapModalClose = document.getElementById("mapModalClose");
   const mapContinueLink = document.getElementById("mapContinueLink");
@@ -159,6 +168,27 @@
       ],
       false
     );
+
+    scatter(
+      "footerArtStars",
+      [
+        { x: "5%", y: "10%", s: 3.8, o: 0.85, d: "5.2s", dl: "0.3s" },
+        { x: "28%", y: "7%", s: 3.2, o: 0.74, d: "4.7s", dl: "1.1s" },
+        { x: "38%", y: "16%", s: 4.0, o: 0.88, d: "5.6s", dl: "2.0s" },
+        { x: "66%", y: "12%", s: 4.4, o: 0.9, d: "5.5s", dl: "1.8s" },
+        { x: "78%", y: "24%", s: 3.2, o: 0.76, d: "4.9s", dl: "0.6s" },
+        { x: "91%", y: "14%", s: 3.6, o: 0.8, d: "5.3s", dl: "1.4s" },
+        { x: "26%", y: "44%", s: 4.0, o: 0.86, d: "5.8s", dl: "2.1s" },
+        { x: "48%", y: "48%", s: 3.0, o: 0.7, d: "4.6s", dl: "0.8s" },
+        { x: "64%", y: "46%", s: 3.8, o: 0.84, d: "5.0s", dl: "0.9s" },
+        { x: "74%", y: "36%", s: 2.8, o: 0.68, d: "6.1s", dl: "2.4s" },
+        { x: "86%", y: "58%", s: 3.6, o: 0.78, d: "6.0s", dl: "1.5s" },
+        { x: "56%", y: "78%", s: 3.4, o: 0.75, d: "5.4s", dl: "1.2s" },
+        { x: "70%", y: "86%", s: 4.2, o: 0.85, d: "4.8s", dl: "0.4s" },
+        { x: "8%", y: "52%", s: 3.0, o: 0.68, d: "5.7s", dl: "1.9s" }
+      ],
+      true
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -269,15 +299,30 @@
   }
 
   function initCTAs() {
-    if (heroCallBtn && config.phoneHref) {
-      heroCallBtn.setAttribute("href", config.phoneHref);
-      heroCallBtn.addEventListener("click", () => {
+    const wireCallLink = (el) => {
+      if (!el || !config.phoneHref) return;
+      el.setAttribute("href", config.phoneHref);
+      el.addEventListener("click", () => {
         if (config.phoneDisplay) {
           copyText(config.phoneDisplay).then((copied) => {
             if (copied) showToast(`Number copied: ${config.phoneDisplay}`);
           });
         }
       });
+    };
+
+    wireCallLink(heroCallBtn);
+    wireCallLink(footerCallBtn);
+    wireCallLink(footerPhoneLink);
+
+    if (footerPhoneText && config.phoneDisplay) {
+      footerPhoneText.textContent = config.phoneDisplay;
+    }
+    if (footerEmailLink && config.email) {
+      footerEmailLink.setAttribute("href", `mailto:${config.email}`);
+    }
+    if (footerEmailText && config.email) {
+      footerEmailText.textContent = config.email;
     }
 
     if (whatsappContinueLink && config.whatsappNumber) {
@@ -290,6 +335,9 @@
 
     if (mapContinueLink && config.googleMapsUrl) {
       mapContinueLink.setAttribute("href", config.googleMapsUrl);
+    }
+    if (mapOpenBtn && config.googleMapsUrl) {
+      mapOpenBtn.setAttribute("href", config.googleMapsUrl);
     }
 
     let lastModalTrigger = null;
@@ -323,6 +371,11 @@
     if (fabWhatsappBtn) {
       fabWhatsappBtn.addEventListener("click", () =>
         openDialog(whatsappModal, whatsappModalClose, fabWhatsappBtn)
+      );
+    }
+    if (footerWhatsappBtn) {
+      footerWhatsappBtn.addEventListener("click", () =>
+        openDialog(whatsappModal, whatsappModalClose, footerWhatsappBtn)
       );
     }
     if (whatsappModalClose) {
@@ -770,6 +823,47 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. Sticky Map Reveal Offset & Disable Floating Buttons When Footer Covers Them
+     ------------------------------------------------------------------------ */
+  function initFooterReveal() {
+    if (!mapSection) return;
+
+    const syncStickyTop = () => {
+      const mapHeight = mapSection.offsetHeight;
+      const topOffset = Math.min(0, window.innerHeight - mapHeight);
+      mapSection.style.setProperty("--map-sticky-top", `${topOffset}px`);
+    };
+
+    syncStickyTop();
+    window.addEventListener("resize", syncStickyTop, { passive: true });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(syncStickyTop).observe(mapSection);
+    }
+
+    // Mark floating buttons inert / unfocusable once the footer slides over them
+    if (siteFooter && floatingActions) {
+      const checkCoverage = () => {
+        const footerRect = siteFooter.getBoundingClientRect();
+        const fabRect = floatingActions.getBoundingClientRect();
+        const covered = footerRect.top < fabRect.bottom;
+        floatingActions.classList.toggle("is-covered", covered);
+        if (covered) {
+          floatingActions.setAttribute("aria-hidden", "true");
+          if (fabLangBtn) fabLangBtn.setAttribute("tabindex", "-1");
+          if (fabWhatsappBtn) fabWhatsappBtn.setAttribute("tabindex", "-1");
+        } else if (floatingActions.classList.contains("is-visible")) {
+          floatingActions.setAttribute("aria-hidden", "false");
+          if (fabLangBtn) fabLangBtn.setAttribute("tabindex", "0");
+          if (fabWhatsappBtn) fabWhatsappBtn.setAttribute("tabindex", "0");
+        }
+      };
+      window.addEventListener("scroll", checkCoverage, { passive: true });
+      window.addEventListener("resize", checkCoverage, { passive: true });
+      checkCoverage();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Init
      ------------------------------------------------------------------------ */
   buildHeroStars();
@@ -781,6 +875,7 @@
   initGlimpses();
   initInfoGrid();
   initEnquiryForm();
+  initFooterReveal();
   initScrollReveals();
   runLoader();
 })();
