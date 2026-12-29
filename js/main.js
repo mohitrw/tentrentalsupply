@@ -44,6 +44,12 @@
         fabLangBtn.setAttribute("aria-label", dict.fabSwitchAria || "Switch language");
       }
 
+      if (headerMenuBtn) {
+        const isMenuOpen = menuViewport && menuViewport.classList.contains("is-open");
+        const label = isMenuOpen ? dict.menuCloseAria : dict.menuOpenAria;
+        if (label) headerMenuBtn.setAttribute("aria-label", label);
+      }
+
       if (typeof updateOpenStatusRef === "function") updateOpenStatusRef();
 
       const statusEl = document.getElementById("enquiryStatus");
@@ -57,6 +63,9 @@
   const loader = document.getElementById("siteLoader");
   const header = document.getElementById("siteHeader");
   const headerLogoLink = document.getElementById("headerLogoLink");
+  const headerMenuBtn = document.getElementById("headerMenuBtn");
+  const menuViewport = document.getElementById("menuViewport");
+  const menuOverlay = document.getElementById("menuOverlay");
   const hero = document.getElementById("hero");
   const heroStars = document.getElementById("heroStars");
   const servicesStars = document.getElementById("servicesStars");
@@ -303,6 +312,15 @@
     if (headerLogoLink) {
       headerLogoLink.addEventListener("click", (e) => {
         e.preventDefault();
+        if (menuViewport && menuViewport.classList.contains("is-open")) {
+          menuViewport.classList.remove("is-open");
+          menuViewport.setAttribute("aria-hidden", "true");
+          if (header) header.classList.remove("menu-is-open");
+          if (headerMenuBtn) headerMenuBtn.setAttribute("aria-expanded", "false");
+          if (!document.querySelector(".modal-backdrop.is-open")) {
+            body.classList.remove("modal-open");
+          }
+        }
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
       });
     }
@@ -895,6 +913,109 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. Full-Screen Slide-In Menu (header text click + mobile edge swipe)
+     ------------------------------------------------------------------------ */
+  function initMenu() {
+    if (!menuViewport || !menuOverlay) return;
+
+    const isOpen = () => menuViewport.classList.contains("is-open");
+
+    const openMenu = () => {
+      if (isOpen()) return;
+      menuViewport.classList.add("is-open");
+      menuViewport.setAttribute("aria-hidden", "false");
+      body.classList.add("modal-open");
+      if (header) {
+        header.classList.remove("is-hidden");
+        header.classList.add("menu-is-open");
+      }
+      if (headerMenuBtn) {
+        headerMenuBtn.setAttribute("aria-expanded", "true");
+        headerMenuBtn.setAttribute("aria-label", t("menuCloseAria") || "Close navigation menu");
+      }
+    };
+
+    const closeMenu = (restoreFocus = true) => {
+      if (!isOpen()) return;
+      menuViewport.classList.remove("is-open");
+      menuViewport.setAttribute("aria-hidden", "true");
+      if (header) header.classList.remove("menu-is-open");
+      if (!document.querySelector(".modal-backdrop.is-open")) {
+        body.classList.remove("modal-open");
+      }
+      if (headerMenuBtn) {
+        headerMenuBtn.setAttribute("aria-expanded", "false");
+        headerMenuBtn.setAttribute("aria-label", t("menuOpenAria") || "Open navigation menu");
+        if (restoreFocus) headerMenuBtn.focus();
+      }
+    };
+
+    // Toggle menu ONLY on clicking the "Shiv Shankar" text in the fixed header
+    if (headerMenuBtn) {
+      headerMenuBtn.addEventListener("click", () => {
+        if (isOpen()) {
+          closeMenu(false);
+        } else {
+          openMenu();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) closeMenu(true);
+    });
+
+    // Mobile swipe gestures:
+    // - Swipe RIGHT -> LEFT starting near the right edge to open
+    // - Swipe LEFT -> RIGHT anywhere on the open menu to close
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchTracking = false;
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+
+        if (isOpen()) {
+          touchTracking = true;
+        } else {
+          // Right edge zone of the visible shell (56px wide)
+          const shellWidth = Math.min(window.innerWidth, 430);
+          const shellRight = (window.innerWidth + shellWidth) / 2;
+          touchTracking = touch.clientX >= shellRight - 56;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        if (!touchTracking || e.changedTouches.length !== 1) return;
+        touchTracking = false;
+
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+
+        // Ignore vertical scrolls
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+
+        if (!isOpen() && dx < -55) {
+          openMenu();
+        } else if (isOpen() && dx > 55) {
+          closeMenu(false);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      Init
      ------------------------------------------------------------------------ */
   buildHeroStars();
@@ -907,6 +1028,7 @@
   initInfoGrid();
   initEnquiryForm();
   initFooterReveal();
+  initMenu();
   initScrollReveals();
   applyLanguage(currentLang);
   runLoader();

@@ -50,10 +50,18 @@
       />
     </a>
 
-    <a href="#top" class="header-brand" aria-label="Shiv Shankar">
+    <button
+      type="button"
+      class="header-brand"
+      id="headerMenuBtn"
+      aria-label="Open navigation menu"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="menuOverlay"
+    >
       <span class="header-brand-row header-brand-shiv" data-i18n="headerShiv">Shiv</span>
       <span class="header-brand-row header-brand-shankar" data-i18n="headerShankar">Shankar</span>
-    </a>
+    </button>
   </header>
 
   <!-- ================================================================
@@ -171,7 +179,7 @@
           <!-- 2. Catering Items (Black round plate) -->
           <div class="service-catering-wrap reveal" style="--reveal-delay: 120ms">
             <a
-              href="./coming-soon.html?service=catering"
+              href="./caterer-items.html"
               class="service-card service-catering"
               aria-label="Catering Items — Learn more"
             >
@@ -658,6 +666,58 @@
         </footer>
       </div>
     </main>
+  </div>
+
+  <!-- ================================================================
+       Full-Screen Slide-In Navigation Menu (below fixed header)
+       Only the menu details slide in right-to-left and close left-to-right
+       ================================================================ -->
+  <div class="menu-viewport" id="menuViewport" aria-hidden="true">
+    <nav
+      class="menu-overlay"
+      id="menuOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+    >
+      <!-- Center Navigation Links -->
+      <div class="menu-body">
+        <ul class="menu-links">
+          <li class="menu-item">
+            <a href="./caterer-items.html" class="menu-link" data-i18n="menuCaterer">Caterer Items</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./coming-soon.html?service=decoration" class="menu-link" data-i18n="menuEventItems">Event Items</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./coming-soon.html?service=planning" class="menu-link" data-i18n="menuPlanning">Event Planning</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./coming-soon.html?service=gallery" class="menu-link" data-i18n="menuWork">Our Work</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Row: Cart + Terms pills (left) and Trident illustration (right) -->
+      <div class="menu-footer">
+        <div class="menu-bottom-actions">
+          <a href="./coming-soon.html?service=cart" class="menu-pill menu-pill--cart" data-i18n="menuCart">Cart</a>
+          <a href="./coming-soon.html?service=terms" class="menu-pill menu-pill--terms" data-i18n="menuTerms">Terms &amp; conditions</a>
+        </div>
+
+        <img
+          src="./Illustrations/Trident.svg"
+          alt=""
+          class="menu-trident"
+          width="118"
+          height="272"
+          aria-hidden="true"
+        />
+      </div>
+    </nav>
   </div>
 
   <!-- ================================================================

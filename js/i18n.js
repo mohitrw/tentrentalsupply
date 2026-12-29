@@ -58,7 +58,15 @@ window.SITE_I18N = {
     mapContinue: "View on Google Maps",
     toastCopied: "Number copied: ",
     fabSwitchAria: "Switch language to Hindi",
-    fabLabel: "Hi"
+    fabLabel: "Hi",
+    menuOpenAria: "Open navigation menu",
+    menuCloseAria: "Close navigation menu",
+    menuCaterer: "Caterer Items",
+    menuEventItems: "Event Items",
+    menuPlanning: "Event Planning",
+    menuWork: "Our Work",
+    menuCart: "Cart",
+    menuTerms: "Terms & conditions"
   },
 
   hi: {
@@ -116,6 +124,14 @@ window.SITE_I18N = {
     mapContinue: "गूगल मैप्स पर देखें",
     toastCopied: "नंबर कॉपी हो गया: ",
     fabSwitchAria: "भाषा अंग्रेज़ी में बदलें",
-    fabLabel: "EN"
+    fabLabel: "EN",
+    menuOpenAria: "मेनू खोलें",
+    menuCloseAria: "मेनू बंद करें",
+    menuCaterer: "कैटरिंग का सामान",
+    menuEventItems: "इवेंट आइटम्स",
+    menuPlanning: "इवेंट प्लानिंग",
+    menuWork: "हमारा काम",
+    menuCart: "कार्ट",
+    menuTerms: "नियम और शर्तें"
   }
 };
