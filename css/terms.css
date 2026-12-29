@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Terms & Conditions Page Styles
+   Reuses shared tokens, header, menu, FAB & footer from styles.css + caterer.css
+   ========================================================================== */
+
+.terms-intro {
+  padding-bottom: calc(26 * var(--px));
+}
+
+.terms-title {
+  font-size: calc(34 * var(--px));
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.terms-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: calc(18 * var(--px));
+  line-height: 1.45;
+  color: #161616;
+  margin-bottom: calc(12 * var(--px));
+}
+
+.terms-intro-copy {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: calc(14 * var(--px));
+  line-height: 1.55;
+  color: #2b2b2b;
+}
+
+/* Accordion List */
+.terms-list-section {
+  padding: 0 calc(46 * var(--px)) calc(12 * var(--px));
+}
+
+.term-item {
+  border-top: 1.6px solid #161616;
+  padding-top: calc(18 * var(--px));
+  padding-bottom: calc(18 * var(--px));
+}
+
+.term-item:last-child {
+  border-bottom: 1.6px solid #161616;
+}
+
+.term-trigger {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #161616;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.term-trigger-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--px));
+  margin-bottom: calc(6 * var(--px));
+}
+
+.term-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 300;
+  font-size: calc(18 * var(--px));
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #161616;
+}
+
+/* Arrow icon: ONLY visible when the term is open; hidden when closed */
+.term-arrow {
+  width: calc(28 * var(--px));
+  height: calc(15 * var(--px));
+  display: block;
+  flex-shrink: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-4 * var(--px))) scale(0.84);
+  transition:
+    opacity 240ms var(--ease-smooth),
+    transform 260ms var(--ease-smooth),
+    visibility 240ms linear;
+}
+
+.term-item.is-open .term-arrow {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.term-heading {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 300;
+  font-size: calc(18 * var(--px));
+  line-height: 1.35;
+  color: #161616;
+  padding-right: calc(8 * var(--px));
+}
+
+/* Smooth accordion expand/collapse via CSS grid row animation */
+.term-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 340ms var(--ease-smooth),
+    opacity 260ms ease;
+}
+
+.term-item.is-open .term-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.term-panel-inner {
+  overflow: hidden;
+}
+
+.term-body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-style: italic;
+  font-size: calc(13.5 * var(--px));
+  line-height: 1.55;
+  color: #1d1d1d;
+  padding-top: calc(16 * var(--px));
+  padding-bottom: calc(6 * var(--px));
+}
+
+/* Sticky closing Thank You section so footer glides cleanly over it & Contact Now */
+.terms-pin-tail {
+  position: sticky;
+  top: var(--terms-sticky-top, 0px);
+  z-index: var(--z-map);
+  background-color: #e9e9e9;
+  padding: calc(28 * var(--px)) calc(46 * var(--px)) calc(52 * var(--px));
+}
+
+.terms-thankyou-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: calc(32 * var(--px));
+  line-height: 1.15;
+  color: #161616;
+  margin-bottom: calc(8 * var(--px));
+}
+
+.terms-thankyou-text {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-style: italic;
+  font-size: calc(13.5 * var(--px));
+  line-height: 1.55;
+  color: #2b2b2b;
+}
+
+/* Single fixed bottom-right Contact Now button */
+.terms-fab-bar {
+  justify-content: flex-end;
+}
+
+.terms-fab-bar .caterer-fab--contact {
+  flex: 0 0 auto;
+  min-width: calc(164 * var(--px));
+  max-width: none;
+}
+
+/* Hindi typography adjustments */
+html[lang="hi"] .terms-title {
+  font-size: calc(38 * var(--px));
+}
+
+html[lang="hi"] .term-heading {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: calc(17.5 * var(--px));
+}
+
+html[lang="hi"] .term-body,
+html[lang="hi"] .terms-thankyou-text {
+  font-style: normal;
+  font-size: calc(13.8 * var(--px));
+}
+
+html[lang="hi"] .terms-thankyou-title {
+  font-family: var(--font-hi-script);
+  font-size: calc(28 * var(--px));
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .term-panel,
+  .term-arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Gallery Page Styles
+   Reuses shared tokens, header, menu, grid, FAB & footer from styles.css + caterer.css
+   ========================================================================== */
+
+.gallery-intro {
+  position: relative;
+  padding: calc(32 * var(--px)) calc(24 * var(--px)) calc(4 * var(--px));
+  overflow: visible;
+}
+
+.gallery-title {
+  font-size: calc(40 * var(--px));
+  line-height: 1.08;
+  white-space: normal;
+  display: block;
+  max-width: calc(330 * var(--px));
+  margin-bottom: calc(20 * var(--px));
+}
+
+.gallery-title::after {
+  left: calc(6 * var(--px));
+  width: calc(108 * var(--px));
+}
+
+.gallery-caption {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: calc(15 * var(--px));
+  line-height: 1.5;
+  color: #161616;
+  max-width: calc(340 * var(--px));
+}
+
+/* Black-stroke tent illustration resting directly on the top edge of Row 1 */
+.gallery-intro-tent {
+  display: block;
+  width: calc(118 * var(--px));
+  height: auto;
+  margin-top: calc(2 * var(--px));
+  margin-left: auto;
+  margin-right: calc(44 * var(--px));
+  margin-bottom: calc(-20 * var(--px));
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+
+/* Gallery Grid Interactive Buttons */
+.gallery-grid-section {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-tile-btn {
+  padding: 0;
+  border: 0;
+  display: block;
+  cursor: zoom-in;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-tile-btn img {
+  transition: transform 420ms var(--ease-smooth);
+}
+
+.gallery-tile-btn:active img {
+  transform: scale(1.03);
+}
+
+/* Row 5: Full-width auto-playing video reel */
+.gallery-video-row {
+  position: relative;
+  width: 100%;
+  height: calc(210 * var(--px));
+  overflow: hidden;
+  background-color: #0b0b0b;
+}
+
+.gallery-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 380ms ease;
+}
+
+.gallery-video.is-switching {
+  opacity: 0.2;
+}
+
+.gallery-video-badge {
+  position: absolute;
+  left: calc(12 * var(--px));
+  bottom: calc(10 * var(--px));
+  padding: calc(3 * var(--px)) calc(9 * var(--px));
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  font-size: calc(11 * var(--px));
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Mid caption band separating top events grid from catering items grid */
+.gallery-mid-band {
+  background-color: #e9e9e9;
+  padding: calc(30 * var(--px)) calc(24 * var(--px)) calc(28 * var(--px));
+}
+
+/* Single fixed bottom-right Contact Now button */
+.gallery-fab-bar {
+  justify-content: flex-end;
+}
+
+.gallery-fab-bar .caterer-fab--contact {
+  flex: 0 0 auto;
+  min-width: calc(164 * var(--px));
+  max-width: none;
+}
+
+/* Minimalist Full-Screen Photo Lightbox */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20 * var(--px));
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 240ms linear;
+}
+
+.gallery-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery-lightbox-img {
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: calc(10 * var(--px));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: calc(18 * var(--px));
+  right: calc(18 * var(--px));
+  width: calc(40 * var(--px));
+  height: calc(40 * var(--px));
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 20, 20, 0.8);
+  color: #f5f5f5;
+  font-size: calc(24 * var(--px));
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Hindi adjustments */
+html[lang="hi"] .gallery-title {
+  font-size: calc(36 * var(--px));
+  max-width: none;
+}
+
+html[lang="hi"] .gallery-caption {
+  font-size: calc(14.5 * var(--px));
+}

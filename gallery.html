@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimpses Of Our Work — Shiv Shankar Tent House</title>
+  <meta
+    name="description"
+    content="Explore real weddings, tent decorations, stage setups, event reels, and catering equipment by Shiv Shankar Tent House."
+  />
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="icon" type="image/svg+xml" href="./Illustrations/Main-logo.svg" />
+
+  <!-- Google Fonts: Clicker Script, Poppins, Kalam (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Kalam:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/caterer.css" />
+  <link rel="stylesheet" href="./css/gallery.css" />
+</head>
+<body class="is-ready">
+  <!-- Fixed Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="./index.html" class="header-logo-link" aria-label="Shiv Shankar Tent House — Back to homepage">
+      <img
+        src="./Illustrations/Main-logo.svg"
+        alt="Shiv Shankar Tent House logo"
+        class="header-logo"
+        width="513"
+        height="305"
+      />
+    </a>
+
+    <button
+      type="button"
+      class="header-brand"
+      id="headerMenuBtn"
+      aria-label="Open navigation menu"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="menuOverlay"
+    >
+      <span class="header-brand-row header-brand-shiv" data-copy="headerShiv">Shiv</span>
+      <span class="header-brand-row header-brand-shankar" data-copy="headerShankar">Shankar</span>
+    </button>
+  </header>
+
+  <div class="page-shell caterer-shell">
+    <main class="caterer-main">
+      <!-- Intro -->
+      <section class="caterer-intro gallery-intro reveal">
+        <h1 class="caterer-title gallery-title" data-copy="pageTitle">Glimpses Of Our Work</h1>
+        <p class="gallery-caption" data-copy="topCaption">
+          Beautifully planned weddings and celebrations, from the first setup to the final details.
+        </p>
+
+        <!-- Small tent line illustration resting right on the top edge of Row 1 -->
+        <img
+          src="./Illustrations/Footer Tent Illustration.svg"
+          alt=""
+          class="gallery-intro-tent"
+          width="139"
+          height="79"
+          aria-hidden="true"
+        />
+      </section>
+
+      <!-- Top Gallery Grid: 7 unique images (4 rows) + Row 5 auto-playing video reel -->
+      <section class="gallery-grid-section" aria-label="Event photography and video reel">
+        <div class="caterer-gallery-grid">
+          <div class="caterer-g-row caterer-g-row--1">
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img7.jpg" aria-label="View event setup photo">
+              <img src="./Media/Images/Img7.jpg" alt="Outdoor wedding pandal entrance" decoding="async" />
+            </button>
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Hero3.jpg" aria-label="View tent canopy photo">
+              <img src="./Media/Images/Hero3.jpg" alt="White triangular event canopy tent" decoding="async" />
+            </button>
+          </div>
+
+          <div class="caterer-g-row caterer-g-row--2">
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Hero2.jpg" aria-label="View wedding stage setup photo">
+              <img src="./Media/Images/Hero2.jpg" alt="Decorated floral wedding stage" decoding="async" />
+            </button>
+          </div>
+
+          <div class="caterer-g-row caterer-g-row--3">
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img6.jpg" aria-label="View reception stage photo">
+              <img src="./Media/Images/Img6.jpg" alt="Reception stage with red and gold floral drapes" decoding="async" />
+            </button>
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Hero1.jpg" aria-label="View banquet hall photo">
+              <img src="./Media/Images/Hero1.jpg" alt="Red draped event hall interior" decoding="async" />
+            </button>
+          </div>
+
+          <div class="caterer-g-row caterer-g-row--1">
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img1.jpg" aria-label="View celebration tent photo">
+              <img src="./Media/Images/Img1.jpg" alt="Celebration tent and lighting setup" decoding="async" />
+            </button>
+            <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img3.jpg" aria-label="View stage decoration photo">
+              <img src="./Media/Images/Img3.jpg" alt="Event decoration and floral detailing" decoding="async" />
+            </button>
+          </div>
+
+          <!-- Row 5: Full-width auto-playing muted video reel cycling all 4 clips -->
+          <div class="gallery-video-row" id="galleryVideoRow">
+            <video
+              id="galleryVideo"
+              class="gallery-video"
+              muted
+              autoplay
+              playsinline
+              preload="metadata"
+              poster="./Media/Images/Hero2.jpg"
+              aria-label="Shiv Shankar Tent House event highlights reel"
+            >
+              <source src="./Media/Videos/VID-20250625-WA0022.mp4" type="video/mp4" />
+            </video>
+            <span class="gallery-video-badge" id="galleryVideoBadge" aria-hidden="true">1 / 4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mid Section Caption -->
+      <section class="gallery-mid-band reveal">
+        <p class="gallery-caption" data-copy="bottomCaption">
+          Quality catering essentials, tent decorations, and event equipment available on rent.
+        </p>
+      </section>
+
+      <!-- Sticky Bottom Gallery (7 distinct images, 4 rows) + Custom Footer Slide-Over -->
+      <div class="caterer-sticky-stage">
+        <section class="caterer-gallery-pin" id="catererGalleryPin" aria-label="Catering and event items gallery">
+          <div class="caterer-gallery-grid">
+            <div class="caterer-g-row caterer-g-row--1">
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img2.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Img2.jpg" alt="Event decoration setup" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img4.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Img4.jpg" alt="Tent seating and canopy" loading="lazy" decoding="async" />
+              </button>
+            </div>
+
+            <div class="caterer-g-row caterer-g-row--2">
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img5.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Img5.jpg" alt="Decorated wedding venue" loading="lazy" decoding="async" />
+              </button>
+            </div>
+
+            <div class="caterer-g-row caterer-g-row--3">
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img8.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Img8.jpg" alt="Event lighting and stage setup" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Img9.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Img9.jpg" alt="Outdoor tent arrangement" loading="lazy" decoding="async" />
+              </button>
+            </div>
+
+            <div class="caterer-g-row caterer-g-row--1">
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/hero4.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/hero4.jpg" alt="Celebration tent interior" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="caterer-g-tile gallery-tile-btn" data-full="./Media/Images/Hero5.jpg" aria-label="View event gallery photo">
+                <img src="./Media/Images/Hero5.jpg" alt="Wedding decoration highlight" loading="lazy" decoding="async" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Custom Footer (slides cleanly OVER pinned bottom gallery & Contact Now button) -->
+        <footer class="caterer-footer" id="catererFooter">
+          <div class="caterer-footer-top">
+            <div class="stars-layer" id="catererTopStars" aria-hidden="true"></div>
+
+            <h2 class="caterer-footer-heading">
+              <span data-copy="footerHeading1">Let&rsquo;s Plan Your Next</span><br />
+              <span class="caterer-footer-heading-row">
+                <span data-copy="footerHeadingWord">Event</span>
+                <svg class="caterer-footer-confetti" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M22 6c7-1 12 4 11 17"/><path d="M33 33l5-5-1-5 8-2-1-7 7-2V7h8"/><path d="M40 39c7-5 17-3 16 8"/></g>
+                  <circle cx="9" cy="13" r="3"/><circle cx="50" cy="58" r="3"/>
+                  <path d="M42 1l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M6 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M58 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/>
+                </svg>
+              </span>
+            </h2>
+
+            <div class="caterer-footer-links">
+              <a href="mailto:tentrentalsupply@gmail.com" class="caterer-footer-link" id="catererEmailLink">tentrentalsupply@gmail.com</a>
+              <a href="tel:+910000000000" class="caterer-footer-link" id="catererPhoneLink">+91 00000 00000</a>
+            </div>
+
+            <img
+              src="./Illustrations/NightFire Illustration.svg"
+              alt=""
+              class="caterer-footer-campfire"
+              width="207"
+              height="165"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="caterer-footer-bottom">
+            <div class="stars-layer" id="catererBotStars" aria-hidden="true"></div>
+
+            <div class="caterer-footer-brand">
+              <span class="caterer-footer-script" data-copy="footerBrand">Shiv Shankar</span>
+              <span class="caterer-footer-sub" data-copy="footerSub">Tent Supply</span>
+            </div>
+
+            <img
+              src="./Illustrations/Footer Tent Illustration.svg"
+              alt=""
+              class="caterer-footer-tent"
+              width="139"
+              height="79"
+              aria-hidden="true"
+            />
+
+            <span class="caterer-footer-line caterer-footer-line--left" aria-hidden="true"></span>
+            <span class="caterer-footer-line caterer-footer-line--right" aria-hidden="true"></span>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Single Fixed Bottom-Right Contact Now Button -->
+  <div class="caterer-fab-bar gallery-fab-bar" id="galleryFabBar">
+    <button
+      type="button"
+      class="caterer-fab caterer-fab--contact"
+      id="contactNowBtn"
+      aria-haspopup="dialog"
+      aria-controls="whatsappModal"
+      data-copy="contactNow"
+    >
+      Contact Now
+    </button>
+  </div>
+
+  <!-- Full-Screen Slide-In Menu -->
+  <div class="menu-viewport" id="menuViewport" aria-hidden="true">
+    <nav class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="menu-body">
+        <ul class="menu-links">
+          <li class="menu-item">
+            <a href="./caterer-items.html" class="menu-link" data-copy="menuCaterer">Caterer Items</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./event-items.html" class="menu-link" data-copy="menuEventItems">Event Items</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./event-planning.html" class="menu-link" data-copy="menuPlanning">Event Planning</a>
+          </li>
+          <li class="menu-divider" aria-hidden="true"></li>
+          <li class="menu-item">
+            <a href="./gallery.html" class="menu-link is-current" data-copy="menuWork">Our Work</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-footer">
+        <div class="menu-bottom-actions">
+          <a href="./cart.html" class="menu-pill menu-pill--cart" data-copy="menuCart">Cart</a>
+          <a href="./terms.html" class="menu-pill menu-pill--terms" data-copy="menuTerms">Terms &amp; conditions</a>
+        </div>
+
+        <img src="./Illustrations/Trident.svg" alt="" class="menu-trident" width="118" height="272" aria-hidden="true" />
+      </div>
+    </nav>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Full-size photo view" aria-hidden="true">
+    <button type="button" class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close photo">&times;</button>
+    <img src="" alt="" class="gallery-lightbox-img" id="galleryLightboxImg" />
+  </div>
+
+  <!-- Shared Dark WhatsApp Confirmation Popup -->
+  <div class="modal-backdrop" id="whatsappModal" role="dialog" aria-modal="true" aria-labelledby="whatsappModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="whatsappModalClose" aria-label="Close popup">&times;</button>
+      <div class="modal-icon" aria-hidden="true">
+        <img src="./Illustrations/Icons/whatsapp.svg" alt="" width="22" height="22" />
+      </div>
+      <h2 class="modal-title" id="whatsappModalTitle" data-copy="waTitle">Chat on WhatsApp</h2>
+      <p class="modal-desc" data-copy="waDesc">
+        Start a quick conversation with Shiv Shankar Tent House for availability and pricing.
+      </p>
+      <a
+        href="https://wa.me/910000000000"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="modal-primary-btn"
+        id="whatsappContinueLink"
+        data-copy="waContinue"
+      >
+        Continue on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/gallery.js"></script>
+</body>
+</html>

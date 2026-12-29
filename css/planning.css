@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Event Planning Page Styles
+   Reuses shared tokens, header, menu, gallery pin & footer from styles.css + caterer.css
+   ========================================================================== */
+
+.planning-cards-section {
+  padding: calc(4 * var(--px)) calc(22 * var(--px)) calc(40 * var(--px));
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--px));
+}
+
+.plan-card {
+  position: relative;
+  border-radius: calc(20 * var(--px));
+  padding: calc(26 * var(--px)) calc(22 * var(--px)) calc(28 * var(--px));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  transition: transform 240ms var(--ease-smooth);
+}
+
+.plan-card:active {
+  transform: scale(0.985);
+}
+
+/* Monochrome alternating palette matching reference design (white, black, grey + 2 harmonious shades) */
+.plan-card--light {
+  background-color: #f5f5f5;
+  color: #161616;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.plan-card--black {
+  background-color: #0b0b0b;
+  color: #f5f5f5;
+}
+
+.plan-card--charcoal {
+  background-color: #2b2b2b;
+  color: #f5f5f5;
+}
+
+.plan-card--stone {
+  background-color: #dcdcdc;
+  color: #151515;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.plan-card--graphite {
+  background-color: #1c1c1c;
+  color: #f5f5f5;
+}
+
+.plan-card-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: calc(21 * var(--px));
+  line-height: 1.28;
+  padding-bottom: calc(6 * var(--px));
+  margin-bottom: calc(12 * var(--px));
+}
+
+.plan-card-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(68 * var(--px));
+  height: 1.4px;
+  background-color: currentColor;
+  opacity: 0.65;
+}
+
+.plan-card-intro {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-style: italic;
+  font-size: calc(13.5 * var(--px));
+  line-height: 1.5;
+  opacity: 0.84;
+  margin-bottom: calc(12 * var(--px));
+}
+
+.plan-card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--px));
+}
+
+.plan-card-point {
+  position: relative;
+  padding-left: calc(14 * var(--px));
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: calc(14 * var(--px));
+  line-height: 1.4;
+  opacity: 0.92;
+}
+
+.plan-card-point::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  opacity: 0.7;
+}
+
+/* Single fixed Contact Now button aligned cleanly at bottom right */
+.planning-fab-bar {
+  justify-content: flex-end;
+}
+
+.planning-fab-bar .caterer-fab--contact {
+  flex: 0 0 auto;
+  min-width: calc(164 * var(--px));
+  max-width: none;
+}
+
+/* Hindi sizing adjustments */
+html[lang="hi"] .plan-card-title {
+  font-size: calc(19.5 * var(--px));
+}
+
+html[lang="hi"] .plan-card-intro {
+  font-size: calc(13 * var(--px));
+}
+
+html[lang="hi"] .plan-card-point {
+  font-size: calc(13.8 * var(--px));
+}

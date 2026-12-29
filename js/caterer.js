@@ -121,24 +121,31 @@
   });
 
   /* ------------------------------------------------------------------------
-     Cart State (localStorage ssth_cart) — synced for upcoming Cart page
+     Shared Cart State (merges Caterer Items + Event Items in ssth_cart)
      ------------------------------------------------------------------------ */
-  let selectedIds = new Set();
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-    if (Array.isArray(saved)) {
-      saved.forEach((entry) => {
-        if (entry && entry.id) selectedIds.add(entry.id);
-      });
+  const CATEGORY = "caterer";
+
+  const readCart = () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (_) {
+      return [];
     }
-  } catch (_) {
-    selectedIds = new Set();
-  }
+  };
+
+  let otherItems = readCart().filter((entry) => entry && entry.category !== CATEGORY);
+  let selectedIds = new Set(
+    readCart()
+      .filter((entry) => entry && entry.category === CATEGORY && entry.id)
+      .map((entry) => entry.id)
+  );
 
   function persistCart() {
-    const items = CATERER_ITEMS.filter((it) => selectedIds.has(it.id)).map((it) => ({
+    otherItems = readCart().filter((entry) => entry && entry.category !== CATEGORY);
+    const mine = CATERER_ITEMS.filter((it) => selectedIds.has(it.id)).map((it) => ({
       id: it.id,
-      category: "caterer",
+      category: CATEGORY,
       nameEn: it.en,
       nameHi: it.hi,
       rateEn: it.rateEn,
@@ -146,12 +153,12 @@
       qty: 1
     }));
     try {
-      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      sessionStorage.setItem(CART_KEY, JSON.stringify([...otherItems, ...mine]));
     } catch (_) {}
   }
 
   function syncCartButton() {
-    const count = selectedIds.size;
+    const count = otherItems.length + selectedIds.size;
     if (!viewCartBtn) return;
     const isCovered = fabBar && fabBar.classList.contains("is-covered");
     const shouldShow = count > 0;
