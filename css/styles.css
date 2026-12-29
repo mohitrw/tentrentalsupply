@@ -2725,3 +2725,161 @@ a {
     transition-delay: 0ms !important;
   }
 }
+
+/* ==========================================================================
+   Hindi Language Mode (html[lang="hi"]) — switches Clicker Script to Kalam
+   and adapts the hero/info brand lockup to faint "शि" behind "शिव शंकर"
+   ========================================================================== */
+html[lang="hi"] {
+  --font-script: "Kalam", "Poppins", cursive;
+}
+
+html[lang="hi"] .header-brand-shiv,
+html[lang="hi"] .header-brand-shankar {
+  font-size: calc(25 * var(--px));
+  line-height: 1.08;
+}
+
+html[lang="hi"] .header-brand-shiv {
+  align-self: center;
+  margin-left: calc(4 * var(--px));
+}
+
+html[lang="hi"] .header-brand-shiv::after {
+  left: auto;
+  right: calc(0 * var(--px));
+  bottom: calc(-2 * var(--px));
+  width: calc(18 * var(--px));
+}
+
+html[lang="hi"] .header-brand-shankar {
+  margin-left: 0;
+}
+
+html[lang="hi"] .header-brand-shankar::after {
+  right: calc(-14 * var(--px));
+  bottom: calc(-3 * var(--px));
+  width: calc(46 * var(--px));
+}
+
+/* Hero lockup: tall faint "शं" on left, tight "शिव" + "शंकर" matching SS-Hindi reference */
+html[lang="hi"] .lockup-big-s {
+  font-size: calc(235 * var(--px));
+  left: calc(-12 * var(--px));
+  top: calc(74 * var(--px));
+  line-height: 0.92;
+}
+
+html[lang="hi"] .lockup-shiv {
+  right: calc(24 * var(--px));
+  top: calc(168 * var(--px));
+  font-size: calc(46 * var(--px));
+}
+
+html[lang="hi"] .lockup-line--shiv {
+  right: calc(24 * var(--px));
+  top: calc(218 * var(--px));
+  width: calc(26 * var(--px));
+}
+
+html[lang="hi"] .lockup-line--mid {
+  left: 0;
+  top: calc(272 * var(--px));
+  width: calc(36 * var(--px));
+}
+
+html[lang="hi"] .lockup-line--top {
+  display: none;
+}
+
+html[lang="hi"] .lockup-hankar {
+  font-size: calc(56 * var(--px));
+  left: calc(14 * var(--px));
+  right: 0;
+  bottom: calc(40 * var(--px));
+}
+
+html[lang="hi"] .lockup-tagline {
+  bottom: calc(8 * var(--px));
+}
+
+/* Info grid light brand tile in Hindi — tightened vertical spacing */
+html[lang="hi"] .info-brand-s {
+  font-size: calc(92 * var(--px));
+  left: calc(-4 * var(--px));
+  top: calc(46 * var(--px));
+}
+
+html[lang="hi"] .info-brand-shiv {
+  font-size: calc(26 * var(--px));
+  top: calc(96 * var(--px));
+  right: calc(8 * var(--px));
+}
+
+html[lang="hi"] .info-brand-line {
+  top: calc(134 * var(--px));
+  width: calc(22 * var(--px));
+}
+
+html[lang="hi"] .info-brand-hankar {
+  font-size: calc(31 * var(--px));
+  bottom: calc(18 * var(--px));
+}
+
+/* Footer sizing tweaks so longer Hindi CTAs & headings fit cleanly */
+html[lang="hi"] .footer-heading {
+  font-size: calc(21.5 * var(--px));
+}
+
+html[lang="hi"] .footer-btn {
+  font-size: calc(10.5 * var(--px));
+  padding-inline: calc(10 * var(--px));
+}
+
+/* Tightened vertical gap between "शिव" and "शंकर" in the footer */
+html[lang="hi"] .footer-script-shiv {
+  font-size: calc(48 * var(--px));
+  top: calc(68 * var(--px));
+}
+
+html[lang="hi"] .footer-script-shankar {
+  font-size: calc(58 * var(--px));
+  bottom: calc(34 * var(--px));
+}
+
+html[lang="hi"] .service-decor-title,
+html[lang="hi"] .service-catering-title {
+  font-size: calc(18 * var(--px));
+  line-height: 1.3;
+}
+
+html[lang="hi"] .planning-title {
+  font-size: calc(17 * var(--px));
+}
+
+html[lang="hi"] .planning-title--indent {
+  padding-left: calc(74 * var(--px));
+}
+
+html[lang="hi"] .info-tile-value {
+  font-size: calc(15 * var(--px));
+}
+
+html[lang="hi"] .cta-btn--whatsapp {
+  min-width: calc(176 * var(--px));
+  font-size: calc(10.6 * var(--px));
+  padding-inline: calc(14 * var(--px));
+}
+
+html[lang="hi"] .info-open-status {
+  font-size: calc(15.5 * var(--px));
+}
+
+html[lang="hi"] .enquiry-heading {
+  font-size: calc(28 * var(--px));
+}
+
+html[lang="hi"] .tagline-text {
+  font-size: calc(17.5 * var(--px));
+  text-align: left;
+}

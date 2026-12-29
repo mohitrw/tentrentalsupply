@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Kalam:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -79,24 +79,46 @@
 <body>
   <main class="card">
     <img src="./Illustrations/Main-logo.svg" alt="Shiv Shankar Tent House" class="logo" />
-    <p class="brand">Shiv Shankar</p>
+    <p class="brand" id="brandName">Shiv Shankar</p>
     <h1 id="pageTitle">Coming soon</h1>
     <p id="pageDesc">We are preparing photos, details, and packages for this section.</p>
-    <a href="./index.html#services" class="back-btn">Back</a>
+    <a href="./index.html#services" class="back-btn" id="backBtn">Back</a>
   </main>
   <script>
-    const map = {
+    const isHi = (() => {
+      try { return localStorage.getItem("ssth_lang") === "hi"; } catch (_) { return false; }
+    })();
+    const mapEn = {
       decoration: ["Event Decoration", "Wedding stages, mandaps, floral entrances, and custom decor themes are coming soon."],
       catering: ["Catering Items", "Complete catering utensils, buffet counters, serving ware, and seating packages are coming soon."],
       planning: ["Complete Event Planning", "End-to-end wedding, birthday, and celebration planning packages are coming soon."],
       gallery: ["Gallery", "Our full event photo and video gallery is coming soon."]
     };
+    const mapHi = {
+      decoration: ["इवेंट सजावट", "शादी के स्टेज, मंडप, फूलों की एंट्री और सजावट के विकल्प जल्द आ रहे हैं।"],
+      catering: ["कैटरिंग का सामान", "कैटरिंग के बर्तन, बुफे काउंटर और बैठने की व्यवस्था जल्द आ रही है।"],
+      planning: ["पूरे आयोजन की योजना", "शादी, जन्मदिन और अन्य आयोजनों के पैकेज जल्द आ रहे हैं।"],
+      gallery: ["गैलरी", "हमारे काम की पूरी फ़ोटो और वीडियो गैलरी जल्द आ रही है।"]
+    };
     const params = new URLSearchParams(window.location.search);
     const key = params.get("service");
-    if (key && map[key]) {
-      document.getElementById("pageTitle").textContent = map[key][0] + " — Coming soon";
-      document.getElementById("pageDesc").textContent = map[key][1];
-      document.title = map[key][0] + " — Shiv Shankar Tent House";
+    if (isHi) {
+      document.documentElement.lang = "hi";
+      const brand = document.getElementById("brandName");
+      brand.textContent = "शिव शंकर";
+      brand.style.fontFamily = '"Kalam", cursive';
+      document.getElementById("backBtn").textContent = "वापस";
+      document.getElementById("pageTitle").textContent = "जल्द आ रहा है";
+      document.getElementById("pageDesc").textContent = "इस हिस्से के लिए फ़ोटो और जानकारी तैयार की जा रही है।";
+      if (key && mapHi[key]) {
+        document.getElementById("pageTitle").textContent = mapHi[key][0] + " — जल्द आ रहा है";
+        document.getElementById("pageDesc").textContent = mapHi[key][1];
+        document.title = mapHi[key][0] + " — शिव शंकर टेंट हाउस";
+      }
+    } else if (key && mapEn[key]) {
+      document.getElementById("pageTitle").textContent = mapEn[key][0] + " — Coming soon";
+      document.getElementById("pageDesc").textContent = mapEn[key][1];
+      document.title = mapEn[key][0] + " — Shiv Shankar Tent House";
     }
   </script>
 </body>

@@ -51,8 +51,8 @@
     </a>
 
     <a href="#top" class="header-brand" aria-label="Shiv Shankar">
-      <span class="header-brand-row header-brand-shiv">Shiv</span>
-      <span class="header-brand-row header-brand-shankar">Shankar</span>
+      <span class="header-brand-row header-brand-shiv" data-i18n="headerShiv">Shiv</span>
+      <span class="header-brand-row header-brand-shankar" data-i18n="headerShankar">Shankar</span>
     </a>
   </header>
 
@@ -75,12 +75,12 @@
             <!-- Subtitle & CTA Buttons -->
             <div class="hero-intro">
               <p class="hero-subtitle">
-                <span class="hero-subtitle-muted">Turning Every<br />Celebration into a</span>
-                <span class="hero-subtitle-bright">Beautiful Memory.</span>
+                <span class="hero-subtitle-muted" data-i18n-html="heroMuted">Turning Every<br />Celebration into a</span>
+                <span class="hero-subtitle-bright" data-i18n="heroBright">Beautiful Memory.</span>
               </p>
 
               <div class="hero-actions">
-                <a href="tel:+910000000000" class="cta-btn cta-btn--call" id="heroCallBtn">
+                <a href="tel:+910000000000" class="cta-btn cta-btn--call" id="heroCallBtn" data-i18n="callNow">
                   Call Now
                 </a>
                 <button
@@ -89,6 +89,7 @@
                   id="heroWhatsappBtn"
                   aria-haspopup="dialog"
                   aria-controls="whatsappModal"
+                  data-i18n="msgWhatsapp"
                 >
                   Msg On WhatsApp
                 </button>
@@ -97,13 +98,13 @@
 
             <!-- Brand Lockup (Focal Point) -->
             <h1 class="hero-lockup" aria-label="Shiv Shankar — Tent Rental Supply">
-              <span class="lockup-big-s" aria-hidden="true">S</span>
+              <span class="lockup-big-s" aria-hidden="true" data-i18n="lockupBig">S</span>
               <span class="lockup-line lockup-line--top" aria-hidden="true"></span>
-              <span class="lockup-shiv" aria-hidden="true">Shiv</span>
+              <span class="lockup-shiv" aria-hidden="true" data-i18n="lockupShiv">Shiv</span>
               <span class="lockup-line lockup-line--shiv" aria-hidden="true"></span>
               <span class="lockup-line lockup-line--mid" aria-hidden="true"></span>
-              <span class="lockup-hankar" aria-hidden="true">hankar</span>
-              <span class="lockup-tagline">Tent Rental Supply</span>
+              <span class="lockup-hankar" aria-hidden="true" data-i18n="lockupMain">hankar</span>
+              <span class="lockup-tagline" data-i18n="taglineShort">Tent Rental Supply</span>
             </h1>
           </div>
 
@@ -154,7 +155,7 @@
               aria-label="Event Decoration — Learn more"
             >
               <span class="service-decor-row">
-                <span class="service-decor-title">Event</span>
+                <span class="service-decor-title" data-i18n="serviceDecorTop">Event</span>
                 <!-- Exact supplied Illustrations/Icons/confetti.svg -->
                 <svg class="service-icon-confetti" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                   <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
@@ -163,7 +164,7 @@
                   <path d="M42 1l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M6 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M58 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/>
                 </svg>
               </span>
-              <span class="service-decor-title">Decoration</span>
+              <span class="service-decor-title" data-i18n="serviceDecorBottom">Decoration</span>
             </a>
           </div>
 
@@ -181,7 +182,7 @@
                   <path d="M12 4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v18c0 5-3 8.500-6.500 10.500L25 58a4 4 0 0 1-8 0l1.500-25.500C15 30.500 12 27 12 22Z"/>
                   <path d="M40 4c7 0 12 6 12 14v14c0 2-1.500 3-4 3l-2 4 1 19a4 4 0 0 1-8 0V6a2 2 0 0 1 1-2Z"/>
                 </svg>
-                <span class="service-catering-title">Catering<br />Items</span>
+                <span class="service-catering-title" data-i18n-html="serviceCatering">Catering<br />Items</span>
               </span>
             </a>
           </div>
@@ -196,7 +197,7 @@
         >
           <span class="planning-label">
             <span class="planning-label-row">
-              <span class="planning-title">Complete Event</span>
+              <span class="planning-title" data-i18n="servicePlanTop">Complete Event</span>
               <!-- Exact supplied Illustrations/Icons/grill.svg -->
               <svg class="service-icon-grill" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                 <path d="M31 2c1 6 9 9 9 16 0 2-.5 3.500-1.500 5h-4c1.500-3 0-5.500-2.500-8-1 3-4 4.500-2.500 8h-4C24 21 23.500 19 24 17c.5-3 3-4 4-6 1.500-2.500 1-6 3-9Z"/>
@@ -204,7 +205,7 @@
                 <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M19 46l-7 14M45 46l7 14M32 49v12"/>
               </svg>
             </span>
-            <span class="planning-title planning-title--indent">Planning</span>
+            <span class="planning-title planning-title--indent" data-i18n="servicePlanBottom">Planning</span>
           </span>
 
           <!-- Exact supplied Illustrations/Tent Illustration.svg (verbatim paths for self-draw animation) -->
@@ -255,8 +256,8 @@
       <!-- Section 3: Glimpses Of Our Work (#EFEFEF) -->
       <section class="glimpses" id="glimpses" aria-label="Glimpses Of Our Work">
         <header class="glimpses-header reveal">
-          <h2 class="glimpses-title">Glimpses Of Our Work</h2>
-          <p class="glimpses-subtitle">Every celebration tells a story. Here&rsquo;s a glimpse of ours.</p>
+          <h2 class="glimpses-title" data-i18n="glimpsesTitle">Glimpses Of Our Work</h2>
+          <p class="glimpses-subtitle" data-i18n-html="glimpsesSubtitle">Every celebration tells a story. Here&rsquo;s a glimpse of ours.</p>
         </header>
 
         <div class="glimpses-grid" id="glimpsesGrid">
@@ -344,7 +345,7 @@
                   <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M19 46l-7 14M45 46l7 14M32 49v12"/>
                 </svg>
               </span>
-              <span class="gallery-tile-label">View<br />Gallery</span>
+              <span class="gallery-tile-label" data-i18n-html="viewGallery">View<br />Gallery</span>
             </a>
           </div>
         </div>
@@ -354,7 +355,7 @@
       <section class="tagline-section" id="tagline" aria-label="Our Promise">
         <div class="tagline-quote-box reveal">
           <span class="quote-mark quote-mark--open" aria-hidden="true">&ldquo;</span>
-          <p class="tagline-text">
+          <p class="tagline-text" data-i18n="taglineQuote">
             Premium tent decoration, catering items, wedding setups, birthday tents, and complete event planning - all under one roof.
           </p>
           <span class="quote-mark quote-mark--close" aria-hidden="true">&rdquo;</span>
@@ -367,16 +368,16 @@
         <div class="info-row info-row--top">
           <div class="info-tile-brand reveal" aria-label="Shiv Shankar">
             <div class="stars-layer" id="infoBrandStars" aria-hidden="true"></div>
-            <span class="info-brand-s" aria-hidden="true">S</span>
-            <span class="info-brand-shiv" aria-hidden="true">Shiv</span>
+            <span class="info-brand-s" aria-hidden="true" data-i18n="infoBrandBig">S</span>
+            <span class="info-brand-shiv" aria-hidden="true" data-i18n="infoBrandTop">Shiv</span>
             <span class="info-brand-line" aria-hidden="true"></span>
-            <span class="info-brand-hankar" aria-hidden="true">hankar</span>
+            <span class="info-brand-hankar" aria-hidden="true" data-i18n="infoBrandBottom">hankar</span>
           </div>
 
           <div class="info-tile-timings reveal" style="--reveal-delay: 100ms">
             <div class="stars-layer" id="infoTimingsStars" aria-hidden="true"></div>
-            <p class="info-tile-label">Timings</p>
-            <p class="info-tile-value" id="infoTimingsValue">9:00 AM - 10:00 PM</p>
+            <p class="info-tile-label" data-i18n="timingsLabel">Timings</p>
+            <p class="info-tile-value" id="infoTimingsValue" data-i18n="timingsValue">9:00 AM - 10:00 PM</p>
 
             <!-- Exact supplied Illustrations/NightFire Illustration.svg -->
             <svg class="info-campfire" viewBox="0 0 207 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -431,8 +432,8 @@
         <!-- Row 2: Opens On tile (67%) | Open Now tile (33%) -->
         <div class="info-row info-row--bottom">
           <div class="info-tile-days reveal" style="--reveal-delay: 80ms">
-            <p class="info-tile-label">Opens On</p>
-            <p class="info-tile-value" id="infoDaysValue">Monday - Sunday</p>
+            <p class="info-tile-label" data-i18n="opensOnLabel">Opens On</p>
+            <p class="info-tile-value" id="infoDaysValue" data-i18n="opensOnValue">Monday - Sunday</p>
 
             <!-- Exact supplied Illustrations/Tree Illustration.svg -->
             <svg class="info-tree" viewBox="0 0 61 117" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -462,8 +463,8 @@
       <section class="enquiry-section" id="enquiry" aria-labelledby="enquiryHeading">
         <div class="enquiry-heading-wrap reveal">
           <h2 class="enquiry-heading" id="enquiryHeading">
-            <span class="enquiry-heading-sharp">Have an Event in<br />Mind?</span>
-            <span class="enquiry-heading-blur" aria-hidden="true">Have an Event in<br />Mind?</span>
+            <span class="enquiry-heading-sharp" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
+            <span class="enquiry-heading-blur" aria-hidden="true" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
           </h2>
         </div>
 
@@ -474,7 +475,7 @@
               <!-- Hidden honeypot anti-spam field for Web3Forms -->
               <input type="checkbox" name="botcheck" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-              <label for="enquiryCombined" class="enquiry-placeholder" id="enquiryPlaceholder">
+              <label for="enquiryCombined" class="enquiry-placeholder" id="enquiryPlaceholder" data-i18n-html="enquiryPlaceholder">
                 Email &amp;<br />Message
               </label>
               <textarea
@@ -487,7 +488,7 @@
               ></textarea>
             </div>
 
-            <button type="submit" class="enquiry-submit" id="enquirySubmitBtn">
+            <button type="submit" class="enquiry-submit" id="enquirySubmitBtn" data-i18n="sendMessage">
               Send Message
             </button>
           </div>
@@ -517,7 +518,7 @@
               id="mapOpenBtn"
               aria-label="Open Shiv Shankar Tent House in Google Maps"
             >
-              <span>Open in Maps</span>
+              <span data-i18n="openInMaps">Open in Maps</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 5h5v5"/>
                 <path d="M10 14L19 5"/>
@@ -536,7 +537,7 @@
               <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M32 2C19.300 2 10 11.500 10 24c0 13 14 28 19.500 36.500a3 3 0 0 0 5 0C40 52 54 37 54 24 54 11.500 44.700 2 32 2Zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z"/>
               </svg>
-              <span>Find us</span>
+              <span data-i18n="findUs">Find us</span>
             </button>
           </div>
 
@@ -548,9 +549,9 @@
           <!-- Contact Block (#0F0F0F) -->
           <div class="footer-contact">
             <h2 class="footer-heading">
-              Let&rsquo;s Plan Your Next<br />
+              <span data-i18n-html="footerHeadingLine1">Let&rsquo;s Plan Your Next</span><br />
               <span class="footer-heading-row">
-                <span>Event</span>
+                <span data-i18n="footerHeadingWord">Event</span>
                 <!-- Exact supplied Illustrations/Icons/confetti.svg -->
                 <svg class="footer-confetti-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                   <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
@@ -588,14 +589,14 @@
                 aria-controls="whatsappModal"
               >
                 <img src="./Illustrations/Icons/whatsapp.svg" alt="" class="footer-btn-wp-icon" width="16" height="16" />
-                <span>Msg On WhatsApp</span>
+                <span data-i18n="msgWhatsapp">Msg On WhatsApp</span>
               </button>
 
               <a href="tel:+910000000000" class="footer-btn footer-btn--call" id="footerCallBtn">
                 <svg class="footer-btn-phone-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                   <path transform="translate(2.5 1) scale(.93)" d="M17.500 5c2-.8 4 0 5 2l6 12c.8 1.800.4 3.600-1 5l-5 4.500c3.500 8 10 14.500 18 18.500l4.800-5.200c1.300-1.400 3.300-1.800 5-1l11.500 5.700c2 1 2.800 3.100 2 5.200-2 5.500-6.500 9.300-12 9.300C28 61 3 36 3 17.500c0-5.500 6-10 14.500-12.500Z"/>
                 </svg>
-                <span>Call Now</span>
+                <span data-i18n="callNow">Call Now</span>
               </a>
             </div>
 
@@ -613,7 +614,7 @@
             <span class="footer-streak footer-streak--1" aria-hidden="true"></span>
             <span class="footer-streak footer-streak--2" aria-hidden="true"></span>
 
-            <span class="footer-script-shiv" aria-hidden="true">Shiv</span>
+            <span class="footer-script-shiv" aria-hidden="true" data-i18n="footerShiv">Shiv</span>
 
             <!-- Exact supplied Illustrations/Footer Tent Illustration.svg -->
             <svg class="footer-tent-svg" viewBox="0 0 139 79" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -648,7 +649,7 @@
               <path d="M0 116.093H28.9506C32.0617 114.769 32.5514 112.231 32.4074 111.128C33.4444 116.866 35 116.093 35 116.093" stroke="black" stroke-width="1.3"/>
             </svg>
 
-            <span class="footer-script-shankar" aria-hidden="true">Shankar</span>
+            <span class="footer-script-shankar" aria-hidden="true" data-i18n="footerShankar">Shankar</span>
 
             <!-- Ground accent lines echoing the closing artwork -->
             <span class="footer-ground-line footer-ground-line--left" aria-hidden="true"></span>
@@ -702,8 +703,8 @@
       <div class="modal-icon" aria-hidden="true">
         <img src="./Illustrations/Icons/whatsapp.svg" alt="" width="22" height="22" />
       </div>
-      <h2 class="modal-title" id="whatsappModalTitle">Chat on WhatsApp</h2>
-      <p class="modal-desc" id="whatsappModalDesc">
+      <h2 class="modal-title" id="whatsappModalTitle" data-i18n="whatsappTitle">Chat on WhatsApp</h2>
+      <p class="modal-desc" id="whatsappModalDesc" data-i18n="whatsappDesc">
         Start a quick conversation with Shiv Shankar Tent House for availability and pricing.
       </p>
       <a
@@ -712,6 +713,7 @@
         rel="noopener noreferrer"
         class="modal-primary-btn"
         id="whatsappContinueLink"
+        data-i18n="whatsappContinue"
       >
         Continue on WhatsApp
       </a>
@@ -736,8 +738,8 @@
           <path fill-rule="evenodd" d="M32 2C19.300 2 10 11.500 10 24c0 13 14 28 19.500 36.500a3 3 0 0 0 5 0C40 52 54 37 54 24 54 11.500 44.700 2 32 2Zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z"/>
         </svg>
       </div>
-      <h2 class="modal-title" id="mapModalTitle">Find us</h2>
-      <p class="modal-desc">
+      <h2 class="modal-title" id="mapModalTitle" data-i18n="mapTitle">Find us</h2>
+      <p class="modal-desc" data-i18n="mapDesc">
         Open Shiv Shankar Tent House directions in Google Maps.
       </p>
       <a
@@ -746,6 +748,7 @@
         rel="noopener noreferrer"
         class="modal-primary-btn"
         id="mapContinueLink"
+        data-i18n="mapContinue"
       >
         View on Google Maps
       </a>
@@ -756,6 +759,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/config.js"></script>
+  <script src="./js/i18n.js"></script>
   <script src="./js/main.js"></script>
 </body>
 </html>

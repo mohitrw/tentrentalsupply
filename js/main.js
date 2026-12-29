@@ -2,7 +2,56 @@
   "use strict";
 
   const config = window.SITE_CONFIG || {};
+  const i18n = window.SITE_I18N || {};
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let currentLang = "en";
+  try {
+    currentLang = localStorage.getItem("ssth_lang") === "hi" ? "hi" : "en";
+  } catch (_) {
+    currentLang = "en";
+  }
+  const t = (key) => (i18n[currentLang] && i18n[currentLang][key]) || (i18n.en && i18n.en[key]) || "";
+
+  let updateOpenStatusRef = null;
+  let lastEnquiryStatusKey = "";
+
+  function applyLanguage(lang) {
+    currentLang = lang === "hi" ? "hi" : "en";
+    document.documentElement.lang = currentLang;
+
+    const dict = i18n[currentLang];
+    if (dict) {
+      if (dict.pageTitle) document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      const enquiryInput = document.getElementById("enquiryCombined");
+      if (enquiryInput && dict.enquiryAria) {
+        enquiryInput.setAttribute("aria-label", dict.enquiryAria);
+      }
+
+      if (fabLangBtn) {
+        fabLangBtn.textContent = dict.fabLabel || (currentLang === "hi" ? "EN" : "Hi");
+        fabLangBtn.setAttribute("aria-label", dict.fabSwitchAria || "Switch language");
+      }
+
+      if (typeof updateOpenStatusRef === "function") updateOpenStatusRef();
+
+      const statusEl = document.getElementById("enquiryStatus");
+      if (statusEl && lastEnquiryStatusKey && dict[lastEnquiryStatusKey]) {
+        statusEl.textContent = dict[lastEnquiryStatusKey];
+      }
+    }
+  }
 
   const body = document.body;
   const loader = document.getElementById("siteLoader");
@@ -305,7 +354,7 @@
       el.addEventListener("click", () => {
         if (config.phoneDisplay) {
           copyText(config.phoneDisplay).then((copied) => {
-            if (copied) showToast(`Number copied: ${config.phoneDisplay}`);
+            if (copied) showToast(`${t("toastCopied") || "Number copied: "}${config.phoneDisplay}`);
           });
         }
       });
@@ -408,33 +457,14 @@
       }
     });
 
-    // Floating language button (stores choice; full Hindi translation lands in final pass)
+    // Floating language button (switches all text + fonts + popups live without reload)
     if (fabLangBtn) {
-      let lang = "en";
-      try {
-        lang = localStorage.getItem("ssth_lang") === "hi" ? "hi" : "en";
-      } catch (_) {
-        lang = "en";
-      }
-      const syncLangButton = () => {
-        fabLangBtn.textContent = lang === "hi" ? "EN" : "Hi";
-        fabLangBtn.setAttribute(
-          "aria-label",
-          lang === "hi" ? "Switch language to English" : "Switch language to Hindi"
-        );
-      };
-      syncLangButton();
       fabLangBtn.addEventListener("click", () => {
-        lang = lang === "hi" ? "en" : "hi";
+        const nextLang = currentLang === "hi" ? "en" : "hi";
         try {
-          localStorage.setItem("ssth_lang", lang);
+          localStorage.setItem("ssth_lang", nextLang);
         } catch (_) {}
-        syncLangButton();
-        showToast(
-          lang === "hi"
-            ? "Hindi mode saved (full translations coming in final step)"
-            : "Switched back to English"
-        );
+        applyLanguage(nextLang);
       });
     }
   }
@@ -721,10 +751,13 @@
       }
 
       const isOpen = hourIST >= openHour && hourIST < closeHour;
-      statusEl.innerHTML = isOpen ? "Open<br />Now" : "Closed<br />Now";
+      statusEl.innerHTML = isOpen
+        ? t("openNow") || "Open<br />Now"
+        : t("closedNow") || "Closed<br />Now";
       statusEl.classList.toggle("is-closed", !isOpen);
     };
 
+    updateOpenStatusRef = updateOpenStatus;
     updateOpenStatus();
     window.setInterval(updateOpenStatus, 60000);
   }
@@ -749,8 +782,9 @@
     messageInput.addEventListener("input", autoGrow);
     autoGrow();
 
-    const setStatus = (text, kind) => {
-      statusEl.textContent = text;
+    const setStatus = (key, kind) => {
+      lastEnquiryStatusKey = key || "";
+      statusEl.textContent = key ? t(key) : "";
       statusEl.classList.remove("is-success", "is-error");
       if (kind) statusEl.classList.add(kind);
     };
@@ -760,7 +794,7 @@
 
       const message = messageInput.value.trim();
       if (message.length < 3) {
-        setStatus("Please write your message (and email if you'd like a reply).", "is-error");
+        setStatus("statusEmpty", "is-error");
         messageInput.focus();
         return;
       }
@@ -777,16 +811,13 @@
       const endpoint = config.enquiry?.endpoint || "https://api.web3forms.com/submit";
 
       if (!accessKey) {
-        setStatus(
-          "Form is ready — add your Web3Forms access key in js/config.js to enable sending.",
-          "is-error"
-        );
+        setStatus("statusNoKey", "is-error");
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-      setStatus("Sending your message...", "");
+      submitBtn.textContent = t("sendingBtn") || "Sending...";
+      setStatus("statusSending", "");
 
       try {
         const payload = {
@@ -807,17 +838,17 @@
         });
         const data = await res.json();
         if (res.ok && data.success) {
-          setStatus("Message sent! We will get back to you soon.", "is-success");
+          setStatus("statusSuccess", "is-success");
           form.reset();
           autoGrow();
         } else {
-          setStatus("Could not send, please try again.", "is-error");
+          setStatus("statusError", "is-error");
         }
       } catch (_) {
-        setStatus("Could not send, please try again.", "is-error");
+        setStatus("statusError", "is-error");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send Message";
+        submitBtn.textContent = t("sendMessage") || "Send Message";
       }
     });
   }
@@ -877,5 +908,6 @@
   initEnquiryForm();
   initFooterReveal();
   initScrollReveals();
+  applyLanguage(currentLang);
   runLoader();
 })();
