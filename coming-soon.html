@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon — Shiv Shankar Tent House</title>
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="icon" type="image/svg+xml" href="./Illustrations/Main-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background-color: #0b0b0b;
+      color: #f5f5f5;
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 40px 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: #111111;
+    }
+    .logo {
+      width: 96px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+    }
+    .brand {
+      font-family: "Clicker Script", cursive;
+      font-size: 36px;
+      font-weight: 400;
+      color: rgba(245, 245, 245, 0.85);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: rgba(245, 245, 245, 0.6);
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding-inline: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #f5f5f5;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 400;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+    .back-btn:hover { background-color: rgba(255, 255, 255, 0.18); }
+    .back-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./Illustrations/Main-logo.svg" alt="Shiv Shankar Tent House" class="logo" />
+    <p class="brand">Shiv Shankar</p>
+    <h1 id="pageTitle">Coming soon</h1>
+    <p id="pageDesc">We are preparing photos, details, and packages for this section.</p>
+    <a href="./index.html#services" class="back-btn">Back</a>
+  </main>
+  <script>
+    const map = {
+      decoration: ["Event Decoration", "Wedding stages, mandaps, floral entrances, and custom decor themes are coming soon."],
+      catering: ["Catering Items", "Complete catering utensils, buffet counters, serving ware, and seating packages are coming soon."],
+      planning: ["Complete Event Planning", "End-to-end wedding, birthday, and celebration planning packages are coming soon."],
+      gallery: ["Gallery", "Our full event photo and video gallery is coming soon."]
+    };
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("service");
+    if (key && map[key]) {
+      document.getElementById("pageTitle").textContent = map[key][0] + " — Coming soon";
+      document.getElementById("pageDesc").textContent = map[key][1];
+      document.title = map[key][0] + " — Shiv Shankar Tent House";
+    }
+  </script>
+</body>
+</html>

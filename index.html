@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Shankar Tent House — Tent Rental Supply</title>
+  <meta
+    name="description"
+    content="Premium tent decoration, catering items, wedding setups, birthday tents, and complete event planning — all under one roof."
+  />
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="icon" type="image/svg+xml" href="./Illustrations/Main-logo.svg" />
+
+  <!-- Google Fonts: Clicker Script, Poppins, Kalam (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Kalam:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- ================================================================
+       Loading / Splash Screen (0.5–1.0s smooth intro animation)
+       ================================================================ -->
+  <div class="loader" id="siteLoader" role="status" aria-label="Loading Shiv Shankar Tent House">
+    <div class="loader-logo" aria-hidden="true">
+      <!-- Exact original Main-logo.svg white strokes, revealed left-to-right per band -->
+      <img src="./assets/logo-strokes.svg" alt="" class="loader-layer loader-stroke loader-stroke--1" />
+      <img src="./assets/logo-strokes.svg" alt="" class="loader-layer loader-stroke loader-stroke--2" />
+      <img src="./assets/logo-strokes.svg" alt="" class="loader-layer loader-stroke loader-stroke--3" />
+      <!-- Exact original Main-logo.svg red tilak, rising from bottom -->
+      <img src="./assets/logo-tilak.svg" alt="" class="loader-layer loader-tilak" />
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Fixed Header (semi-transparent + blur, hides on scroll down)
+       ================================================================ -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="header-logo-link" id="headerLogoLink" aria-label="Shiv Shankar Tent House — Back to top">
+      <img
+        src="./Illustrations/Main-logo.svg"
+        alt="Shiv Shankar Tent House logo"
+        class="header-logo"
+        width="513"
+        height="305"
+      />
+    </a>
+
+    <a href="#top" class="header-brand" aria-label="Shiv Shankar">
+      <span class="header-brand-row header-brand-shiv">Shiv</span>
+      <span class="header-brand-row header-brand-shankar">Shankar</span>
+    </a>
+  </header>
+
+  <!-- ================================================================
+       Centered Mobile-First Shell (430px max on desktop)
+       ================================================================ -->
+  <div class="page-shell" id="top">
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="hero" aria-label="Shiv Shankar Tent House">
+        <div class="hero-columns">
+          <!-- Left Column (#070707) -->
+          <div class="hero-left">
+            <!-- Clipped stars & shooting star layer -->
+            <div class="hero-left-bg" aria-hidden="true">
+              <div class="stars-layer" id="heroStars"></div>
+              <span class="shooting-star"></span>
+            </div>
+
+            <!-- Subtitle & CTA Buttons -->
+            <div class="hero-intro">
+              <p class="hero-subtitle">
+                <span class="hero-subtitle-muted">Turning Every<br />Celebration into a</span>
+                <span class="hero-subtitle-bright">Beautiful Memory.</span>
+              </p>
+
+              <div class="hero-actions">
+                <a href="tel:+910000000000" class="cta-btn cta-btn--call" id="heroCallBtn">
+                  Call Now
+                </a>
+                <button
+                  type="button"
+                  class="cta-btn cta-btn--whatsapp"
+                  id="heroWhatsappBtn"
+                  aria-haspopup="dialog"
+                  aria-controls="whatsappModal"
+                >
+                  Msg On WhatsApp
+                </button>
+              </div>
+            </div>
+
+            <!-- Brand Lockup (Focal Point) -->
+            <h1 class="hero-lockup" aria-label="Shiv Shankar — Tent Rental Supply">
+              <span class="lockup-big-s" aria-hidden="true">S</span>
+              <span class="lockup-line lockup-line--top" aria-hidden="true"></span>
+              <span class="lockup-shiv" aria-hidden="true">Shiv</span>
+              <span class="lockup-line lockup-line--shiv" aria-hidden="true"></span>
+              <span class="lockup-line lockup-line--mid" aria-hidden="true"></span>
+              <span class="lockup-hankar" aria-hidden="true">hankar</span>
+              <span class="lockup-tagline">Tent Rental Supply</span>
+            </h1>
+          </div>
+
+          <!-- Right Column (B&W event photos stacked behind header) -->
+          <div class="hero-right" id="heroPhotos" aria-label="Event decoration showcase">
+            <div class="hero-photo-item">
+              <img src="./Media/Images/Hero1.jpg" alt="Grand red and ivory draped event hall setup" class="hero-photo" loading="eager" decoding="sync" />
+            </div>
+            <div class="hero-photo-item">
+              <img src="./Media/Images/Hero2.jpg" alt="Wedding stage with white drapes and floral border" class="hero-photo" loading="eager" decoding="sync" />
+            </div>
+            <div class="hero-photo-item">
+              <img src="./Media/Images/Hero3.jpg" alt="Outdoor lavender A-frame canopy tent setup" class="hero-photo" loading="eager" decoding="sync" />
+            </div>
+            <div class="hero-photo-item">
+              <img src="./Media/Images/hero4.jpg" alt="Draped floral walkway entrance with red carpet" class="hero-photo" loading="eager" decoding="sync" />
+            </div>
+            <div class="hero-photo-item">
+              <img src="./Media/Images/Hero5.jpg" alt="Traditional marigold and rose floral arch stage" class="hero-photo" loading="eager" decoding="sync" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalloped Bubble Edge (exact supplied Figma SVGs: 213 + 177 = 390) -->
+        <div class="hero-bubble-edge" aria-hidden="true">
+          <img src="./Illustrations/Left End of Hero Section.svg" alt="" width="213" height="46" />
+          <img src="./Illustrations/Right End of Hero Section.svg" alt="" width="177" height="46" />
+        </div>
+      </section>
+
+      <!-- Section 2: Services (#F5F5F5) -->
+      <section class="services" id="services" aria-label="Our Services">
+        <!-- Subtle scattered dark stars & shooting stars -->
+        <div class="services-sky" aria-hidden="true">
+          <div class="stars-layer" id="servicesStars"></div>
+          <span class="service-streak service-streak--1"></span>
+          <span class="service-streak service-streak--2"></span>
+          <span class="service-streak service-streak--3"></span>
+        </div>
+
+        <!-- Staggered pair: Event Decoration (left) + Catering Items (right, lower) -->
+        <div class="services-pair">
+          <!-- 1. Event Decoration (Red rounded square) -->
+          <div class="service-decor-wrap reveal">
+            <a
+              href="./coming-soon.html?service=decoration"
+              class="service-card service-decor"
+              aria-label="Event Decoration — Learn more"
+            >
+              <span class="service-decor-row">
+                <span class="service-decor-title">Event</span>
+                <!-- Exact supplied Illustrations/Icons/confetti.svg -->
+                <svg class="service-icon-confetti" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M22 6c7-1 12 4 11 17"/><path d="M33 33l5-5-1-5 8-2-1-7 7-2V7h8"/><path d="M40 39c7-5 17-3 16 8"/></g>
+                  <circle cx="9" cy="13" r="3"/><circle cx="50" cy="58" r="3"/>
+                  <path d="M42 1l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M6 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/><path d="M58 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z"/>
+                </svg>
+              </span>
+              <span class="service-decor-title">Decoration</span>
+            </a>
+          </div>
+
+          <!-- 2. Catering Items (Black round plate) -->
+          <div class="service-catering-wrap reveal" style="--reveal-delay: 120ms">
+            <a
+              href="./coming-soon.html?service=catering"
+              class="service-card service-catering"
+              aria-label="Catering Items — Learn more"
+            >
+              <span class="plate-visual" aria-hidden="true"></span>
+              <span class="service-catering-content">
+                <!-- Exact supplied Illustrations/Icons/cutlery.svg -->
+                <svg class="service-icon-cutlery" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path d="M12 4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v18c0 5-3 8.500-6.500 10.500L25 58a4 4 0 0 1-8 0l1.500-25.500C15 30.500 12 27 12 22Z"/>
+                  <path d="M40 4c7 0 12 6 12 14v14c0 2-1.500 3-4 3l-2 4 1 19a4 4 0 0 1-8 0V6a2 2 0 0 1 1-2Z"/>
+                </svg>
+                <span class="service-catering-title">Catering<br />Items</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Complete Event Planning (Exact supplied Tent Illustration.svg) -->
+        <a
+          href="./coming-soon.html?service=planning"
+          class="service-card service-planning reveal"
+          style="--reveal-delay: 180ms"
+          aria-label="Complete Event Planning — Learn more"
+        >
+          <span class="planning-label">
+            <span class="planning-label-row">
+              <span class="planning-title">Complete Event</span>
+              <!-- Exact supplied Illustrations/Icons/grill.svg -->
+              <svg class="service-icon-grill" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <path d="M31 2c1 6 9 9 9 16 0 2-.5 3.500-1.500 5h-4c1.500-3 0-5.500-2.500-8-1 3-4 4.500-2.500 8h-4C24 21 23.500 19 24 17c.5-3 3-4 4-6 1.500-2.500 1-6 3-9Z"/>
+                <path d="M7 29h50a2 2 0 0 1 0 4h-1c-2 11-12 17-24 17S10 44 8 33H7a2 2 0 0 1 0-4Z"/>
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M19 46l-7 14M45 46l7 14M32 49v12"/>
+              </svg>
+            </span>
+            <span class="planning-title planning-title--indent">Planning</span>
+          </span>
+
+          <!-- Exact supplied Illustrations/Tent Illustration.svg (verbatim paths for self-draw animation) -->
+          <svg
+            class="planning-illustration"
+            viewBox="0 0 390 246"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <g class="planning-tent" stroke="black" stroke-width="2">
+              <path pathLength="1" d="M44 186.246C83.901 130.303 96.1306 91.6033 97.2577 79.2463C168.944 102.163 200.674 88.7949 208 79.2463"/>
+              <path pathLength="1" d="M208 79.2463C168.828 174.125 150.03 207.446 145.528 212.246L40 206.316L50.9749 185.985"/>
+              <path pathLength="1" d="M45 187.246C116.273 201.567 149.364 198.896 157 195.771"/>
+              <path pathLength="1" d="M209.576 79.2463C244.84 174.803 267.219 204.34 274 207.164L146 212.246"/>
+              <path pathLength="1" d="M174 211.246C168.473 197.981 159.03 195.77 155 196.322"/>
+              <path pathLength="1" d="M210 78.2463V209.246"/>
+              <path pathLength="1" d="M211 79.2463C221.724 169.52 236.135 182.545 242 177.773C229.265 196.636 231.667 205.281 234.459 207.246"/>
+              <path pathLength="1" d="M211 79.2463C197.595 166.363 184.748 183.078 180 180.545C195.416 201.48 193.685 208.402 190.892 209.246"/>
+              <path pathLength="1" d="M97 76.2463C39.5517 174.604 7.72988 202.562 -1 204.246"/>
+              <path pathLength="1" d="M210 80.2463C267.679 180.525 297.366 203.336 305 202.207"/>
+              <path pathLength="1" d="M291 184.246L283 209.246"/>
+            </g>
+            <g class="planning-ground" stroke="black" stroke-width="2">
+              <path pathLength="1" d="M179.5 244.246H320.5"/>
+              <path pathLength="1" d="M98.5 244.246H132.5"/>
+              <path pathLength="1" d="M347 202.32C350.84 200.353 350.429 199.246 350.429 199.246C350.429 203.672 352.257 203.549 353.171 202.935H371"/>
+              <path pathLength="1" d="M291 202.198H337.321C342.299 200.344 343.082 196.791 342.852 195.246C344.511 203.279 347 202.198 347 202.198"/>
+            </g>
+            <g class="planning-tree" stroke="black" stroke-width="2">
+              <path pathLength="1" d="M349 0.246338C338.686 42.943 332.036 52.693 330 52.2309H344.929"/>
+              <path pathLength="1" d="M349 0.246338C359.857 42.943 366.857 52.693 369 52.2309H353.286"/>
+              <path pathLength="1" d="M340 53.2463C325.343 100.87 315.893 111.745 313 111.229H334.214"/>
+              <path pathLength="1" d="M359 53.2463C373.657 100.87 383.107 111.745 386 111.229H364.786"/>
+              <path pathLength="1" d="M328.295 112.246C318.82 143.112 309.484 148.991 306 148.073C355.049 157.443 383.104 151.977 391 148.073C373.164 130.435 371.027 116.839 372.189 112.246"/>
+              <path pathLength="1" d="M343 153.246V200.246"/>
+              <path pathLength="1" d="M352 154.246V201.246"/>
+            </g>
+          </svg>
+
+          <span class="planning-extra-lines" aria-hidden="true">
+            <span class="ground-dash ground-dash--1"></span>
+            <span class="ground-dash ground-dash--2"></span>
+          </span>
+        </a>
+      </section>
+
+      <!-- Section 3: Glimpses Of Our Work (#EFEFEF) -->
+      <section class="glimpses" id="glimpses" aria-label="Glimpses Of Our Work">
+        <header class="glimpses-header reveal">
+          <h2 class="glimpses-title">Glimpses Of Our Work</h2>
+          <p class="glimpses-subtitle">Every celebration tells a story. Here&rsquo;s a glimpse of ours.</p>
+        </header>
+
+        <div class="glimpses-grid" id="glimpsesGrid">
+          <!-- Row 1: 62% / 38% -->
+          <div class="glimpses-row glimpses-row--1">
+            <div class="glimpse-slot" data-slot="0">
+              <img class="glimpse-img is-active" src="./Media/Images/Img6.jpg" alt="Grand red and white floral wedding stage at twilight" loading="lazy" decoding="async" />
+              <img class="glimpse-img" alt="" aria-hidden="true" decoding="async" />
+            </div>
+            <div class="glimpse-slot" data-slot="1">
+              <img class="glimpse-img is-active" src="./Media/Images/Hero1.jpg" alt="Red and ivory draped celebration hall" loading="lazy" decoding="async" />
+              <img class="glimpse-img" alt="" aria-hidden="true" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Row 2: 100% full width -->
+          <div class="glimpses-row glimpses-row--2">
+            <div class="glimpse-slot" data-slot="2">
+              <img class="glimpse-img is-active" src="./Media/Images/Hero2.jpg" alt="Wide white floral wedding stage with golden sofa" loading="lazy" decoding="async" />
+              <img class="glimpse-img" alt="" aria-hidden="true" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Row 3: 38% / 62% -->
+          <div class="glimpses-row glimpses-row--3">
+            <div class="glimpse-slot" data-slot="3">
+              <img class="glimpse-img is-active" src="./Media/Images/Img7.jpg" alt="Orange draped festive pandal setup" loading="lazy" decoding="async" />
+              <img class="glimpse-img" alt="" aria-hidden="true" decoding="async" />
+            </div>
+            <div class="glimpse-slot" data-slot="4">
+              <img class="glimpse-img is-active" src="./Media/Images/Hero3.jpg" alt="Outdoor lavender A-frame canopy tent with palms" loading="lazy" decoding="async" />
+              <img class="glimpse-img" alt="" aria-hidden="true" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Row 4: Video (67%) / View Gallery tile (33%) -->
+          <div class="glimpses-row glimpses-row--4">
+            <div class="glimpse-video-wrap" id="glimpseVideoWrap">
+              <video
+                class="glimpse-video"
+                id="glimpseVideo"
+                muted
+                playsinline
+                preload="metadata"
+                poster="./Media/Images/Img9.jpg"
+                aria-label="Event highlight video showcase"
+              ></video>
+              <span class="glimpse-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+            </div>
+
+            <a
+              href="./coming-soon.html?service=gallery"
+              class="glimpse-gallery-tile"
+              aria-label="View Gallery — Coming soon"
+            >
+              <span class="gallery-icon-stage" id="galleryIconStage" aria-hidden="true">
+                <!-- 1. Cutlery (exact Illustrations/Icons/cutlery.svg) -->
+                <svg class="gallery-rot-icon is-active" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M12 4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v14h3V4a2 2 0 0 1 4 0v18c0 5-3 8.500-6.500 10.500L25 58a4 4 0 0 1-8 0l1.500-25.500C15 30.500 12 27 12 22Z"/>
+                  <path d="M40 4c7 0 12 6 12 14v14c0 2-1.500 3-4 3l-2 4 1 19a4 4 0 0 1-8 0V6a2 2 0 0 1 1-2Z"/>
+                </svg>
+                <!-- 2. Party Popper (exact Illustrations/Icons/confetti.svg) -->
+                <svg class="gallery-rot-icon" viewBox="0 0 64 64" fill="currentColor">
+                  <path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M17 27L37 47 5 59Z"/>
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M22 6c7-1 12 4 11 17"/><path d="M33 33l5-5-1-5 8-2-1-7 7-2V7h8"/><path d="M40 39c7-5 17-3 16 8"/></g>
+                  <circle cx="9" cy="13" r="3"/><circle cx="50" cy="58" r="3"/>
+                </svg>
+                <!-- 3. Tent (exact tent paths from Illustrations/Tent Illustration.svg) -->
+                <svg class="gallery-rot-icon gallery-rot-icon--tent" viewBox="0 74 306 142" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round">
+                  <path d="M44 186.246C83.901 130.303 96.1306 91.6033 97.2577 79.2463C168.944 102.163 200.674 88.7949 208 79.2463"/>
+                  <path d="M208 79.2463C168.828 174.125 150.03 207.446 145.528 212.246L40 206.316L50.9749 185.985"/>
+                  <path d="M209.576 79.2463C244.84 174.803 267.219 204.34 274 207.164L146 212.246"/>
+                  <path d="M210 78.2463V209.246"/>
+                  <path d="M97 76.2463C39.5517 174.604 7.72988 202.562 -1 204.246"/>
+                  <path d="M210 80.2463C267.679 180.525 297.366 203.336 305 202.207"/>
+                </svg>
+                <!-- 4. Grill (exact Illustrations/Icons/grill.svg) -->
+                <svg class="gallery-rot-icon" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M31 2c1 6 9 9 9 16 0 2-.5 3.500-1.500 5h-4c1.500-3 0-5.500-2.500-8-1 3-4 4.500-2.500 8h-4C24 21 23.500 19 24 17c.5-3 3-4 4-6 1.500-2.500 1-6 3-9Z"/>
+                  <path d="M7 29h50a2 2 0 0 1 0 4h-1c-2 11-12 17-24 17S10 44 8 33H7a2 2 0 0 1 0-4Z"/>
+                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M19 46l-7 14M45 46l7 14M32 49v12"/>
+                </svg>
+              </span>
+              <span class="gallery-tile-label">View<br />Gallery</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Tagline Quote (#F5F5F5) -->
+      <section class="tagline-section" id="tagline" aria-label="Our Promise">
+        <div class="tagline-quote-box reveal">
+          <span class="quote-mark quote-mark--open" aria-hidden="true">&ldquo;</span>
+          <p class="tagline-text">
+            Premium tent decoration, catering items, wedding setups, birthday tents, and complete event planning - all under one roof.
+          </p>
+          <span class="quote-mark quote-mark--close" aria-hidden="true">&rdquo;</span>
+        </div>
+      </section>
+
+      <!-- Section 5: Info Grid (2 rows, zero gaps) -->
+      <section class="info-grid" id="infoGrid" aria-label="Brand, Timings and Availability">
+        <!-- Row 1: Brand tile (35%) | Timings tile (65%) -->
+        <div class="info-row info-row--top">
+          <div class="info-tile-brand reveal" aria-label="Shiv Shankar">
+            <div class="stars-layer" id="infoBrandStars" aria-hidden="true"></div>
+            <span class="info-brand-s" aria-hidden="true">S</span>
+            <span class="info-brand-shiv" aria-hidden="true">Shiv</span>
+            <span class="info-brand-line" aria-hidden="true"></span>
+            <span class="info-brand-hankar" aria-hidden="true">hankar</span>
+          </div>
+
+          <div class="info-tile-timings reveal" style="--reveal-delay: 100ms">
+            <div class="stars-layer" id="infoTimingsStars" aria-hidden="true"></div>
+            <p class="info-tile-label">Timings</p>
+            <p class="info-tile-value" id="infoTimingsValue">9:00 AM - 10:00 PM</p>
+
+            <!-- Exact supplied Illustrations/NightFire Illustration.svg -->
+            <svg class="info-campfire" viewBox="0 0 207 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M76.6948 153.157C76.9445 152.741 77.4461 152.045 77.8595 151.382C78.2888 150.694 78.8454 150.057 79.3836 149.516C79.9166 148.98 81.0305 148.905 81.7694 148.54C82.5928 148.133 84.0766 147.757 85.3376 147.545C86.4731 147.354 87.3466 147.821 88.2615 148.014C89.8713 148.354 91.1096 149.35 92.102 150.053C92.921 150.632 93.6972 150.995 94.2736 151.638C95.0564 152.511 95.2429 153.467 95.4232 154.391C95.5827 155.21 95.71 155.908 95.6934 157.474C95.6831 158.437 94.4937 158.803 93.7403 159.239C93.0267 159.652 92.3065 160.231 91.5515 160.512C89.4697 161.286 85.5964 160.999 84.878 161.297C83.656 161.803 81.6139 161.281 80.538 160.638C79.7383 160.159 79.2092 159.47 78.6522 158.513C78.1178 157.594 77.8444 156.717 77.4499 156.001C77.3417 155.843 77.2352 155.705 77.1803 155.341C77.1254 154.976 77.1254 154.389 77.3406 153.576" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M95.6948 149.853C95.8895 149.364 96.5442 148.374 97.0854 147.599C97.5978 146.865 98.6067 146.539 99.4762 146.327C100.547 146.066 101.328 145.835 102.098 145.692C104.208 145.3 107.521 145.585 108.438 145.866C109.286 146.126 110.01 146.571 110.781 147.363C112.111 148.727 112.405 149.392 112.897 150.221C113.317 150.93 113.846 151.648 114.273 152.285C114.694 152.913 114.766 154.429 114.636 155.652C114.537 156.578 113.72 157.117 113.245 157.717C112.619 158.505 111.821 158.846 110.952 159.357C110.109 159.854 109.232 160.082 107.943 160.293C104.129 160.92 103.561 159.944 102.956 159.712C102.226 159.433 101.401 159.413 100.711 159.166C100.051 158.931 99.3361 158.638 98.6465 158.039C98.4818 157.897 98.3196 157.792 98.1712 157.686C98.0227 157.579 97.893 157.474 97.5627 157.367" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M91.6948 148.145C91.6948 148.223 91.6948 148.301 91.7611 148.263C92.3578 147.923 92.5971 146.886 93.0995 146.137C93.6002 145.39 94.2369 144.641 94.7574 143.889C95.3297 143.061 96.3128 142.746 97.2513 142.134C97.8892 141.718 98.4912 141.404 99.2277 141.186C100.108 140.924 101.136 140.851 102.223 140.614C103.989 140.23 104.819 140.927 105.642 141.067C106.338 141.185 107.064 141.636 107.702 142.11C108.388 142.62 108.941 143.056 109.661 143.746C110.305 144.363 110.715 145.145 111.136 145.875C111.689 146.527 112.024 147.156 112.291 147.746C112.426 148.024 112.558 148.259 112.695 148.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M75.6948 154.789C75.3817 154.58 74.9639 153.88 74.423 152.969C73.9832 152.228 73.3951 151.532 72.695 150.637C72.2236 150.034 71.8222 149.461 71.3682 148.742C70.9094 148.016 69.8701 147.707 69.1695 147.339C68.4497 146.96 67.3589 146.796 66.1865 146.287C65.0397 145.79 63.5176 145.744 62.3468 145.602C60.9016 145.427 59.0124 145.496 58.2443 145.671C57.1744 145.915 56.5347 146.72 55.8346 147.318C55.231 147.833 54.6832 148.475 53.7936 149.525C53.2325 150.187 53.0055 150.928 52.7961 151.63C52.5944 152.306 52.6557 155.184 53.3328 157.239C53.7876 158.62 54.8528 158.748 55.533 159.589C56.1443 160.345 56.7022 161.098 57.3829 161.327C58.2105 161.606 58.9705 161.837 60.3471 162.098C61.5063 162.319 62.4243 162.362 63.9732 162.45C68.4606 162.703 69.7863 161.944 70.7702 161.418C71.5176 161.018 72.1301 160.471 73.3338 159.823C73.9268 159.504 74.2622 159.068 74.4889 158.771C74.6476 158.086 74.7167 157.526 74.9078 157.123C75.0298 156.929 75.2026 156.756 75.4854 156.577" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M52.6759 152.118C52.6759 151.505 52.7256 150.717 52.6639 150.187C52.5953 149.598 52.1505 149.19 51.9615 148.575C51.7553 147.904 51.3224 147.516 50.9961 147.011C50.6168 146.424 50.1195 146.063 49.3667 145.436C48.6383 144.83 47.7618 144.634 47.1077 144.364C46.4865 144.107 45.9537 143.871 45.4388 143.711C44.8229 143.519 44.0477 143.526 42.3445 143.501C41.3952 143.486 40.6602 143.772 39.5566 144.188C38.9349 144.423 38.4756 144.656 37.9239 144.989C37.2915 145.37 36.7954 145.788 36.2798 146.146C35.8293 146.459 35.6151 146.946 35.288 147.438C34.9832 147.896 34.6109 148.422 34.172 149.087C33.7326 149.753 33.3809 150.293 32.9548 150.909C32.6253 151.385 32.7034 152.066 32.7019 153.772C32.7009 154.858 33.1776 155.415 33.5292 156.091C33.8565 156.72 33.9304 157.261 34.3568 157.949C34.9816 158.958 35.8876 159.994 36.4262 160.303C37.0369 160.653 37.7424 160.685 38.7831 160.955C39.6164 161.171 40.1769 161.226 40.8672 161.374C41.9493 161.606 43.2136 161.474 43.8907 161.326C44.6978 161.149 45.1211 160.712 45.7229 160.526C46.2728 160.356 46.8766 160.17 47.7539 159.972C48.8929 159.716 49.5113 159.357 50.3017 158.755C50.9679 158.323 51.47 157.783 51.9088 157.437C52.0225 157.362 52.1219 157.289 52.3748 157.14" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M49.6948 142.98C49.984 142.699 50.3687 142.311 50.8644 141.963C51.3373 141.631 51.9629 141.66 52.6271 141.583C53.9621 141.43 56.0934 141.506 56.601 141.669C57.1892 141.858 57.8311 142.155 58.3887 142.47C58.8245 142.806 59.0658 143.066 59.2825 143.239C59.4035 143.326 59.547 143.412 59.6948 143.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <g class="campfire-flame">
+                <path d="M62.9907 144.5C62.8572 144.11 62.3859 143.194 61.7456 142.375C61.2513 141.744 60.9354 141.034 60.5814 140.297C60.2697 139.648 60.2597 138.971 60.0417 138.316C59.2958 136.073 59.9543 131.836 60.1581 131.066C60.3353 130.396 60.5288 129.611 60.7811 128.791C61.0396 127.952 61.3036 127.188 61.4897 126.353C61.6708 125.541 61.9772 124.701 62.265 123.963C62.5417 123.253 62.9867 122.508 63.6796 121.542C64.2928 120.687 64.8761 119.76 66.2558 117.667C66.8853 116.712 67.4049 116.156 67.7771 115.567C68.1389 114.993 68.653 114.487 68.9413 114.108C69.4023 113.503 68.4548 115.921 68.4017 120.146C68.3816 121.741 68.7896 122.273 68.8402 122.292C69.9951 122.718 69.1608 120.51 69.4627 119.659C69.7778 118.771 70.4049 118.089 70.8621 117.384C71.3014 116.706 71.7199 115.993 72.1937 115.403C72.7416 114.721 73.1036 113.996 73.6766 113.374C74.2324 112.77 74.5196 112.032 74.8408 111.214C75.1853 110.337 75.43 109.546 75.8351 108.954C76.1949 108.429 76.2068 107.745 76.3252 107.073C76.4652 106.278 76.5446 105.356 76.6286 104.423C76.7681 102.872 76.8481 101.625 76.7646 100.873C76.7305 100.565 76.5143 100.445 76.445 100.524C75.8872 101.16 76.8461 102.01 77.1166 102.795C77.4619 103.798 78.0599 104.367 78.4983 104.941C79.0336 105.641 79.4759 106.331 79.881 106.888C80.2749 107.431 80.7221 108.163 81.1626 108.933C81.5401 109.593 81.6 110.455 81.8372 111.273C82.1615 112.391 82.3769 113.106 82.5959 113.876C82.8305 114.7 82.917 116.013 83.1011 116.856C83.1257 116.969 83.4187 116.745 83.5219 116.598C83.9803 115.941 83.9952 114.913 84.1303 114.241C84.3071 113.362 85.1402 112.427 85.3608 111.688C85.4732 111.312 85.5469 110.4 85.647 109.401C85.6772 109.1 85.9474 109.276 86.1007 109.441C86.6661 110.048 86.9609 110.848 87.232 111.519C87.5102 112.209 87.5011 112.975 87.7544 113.777C88.0126 114.595 88.0756 115.331 88.3274 116.182C88.7676 117.669 88.816 118.572 88.9015 120.336C89.0167 122.716 88.7856 126.329 88.5141 126.888C88.4684 126.982 88.7128 127.052 88.8655 127.037C89.5334 126.97 89.9954 126.206 90.5178 125.469C91.2082 124.496 91.6461 123.914 92.0194 123.031C92.3364 122.281 92.6596 121.624 92.8124 120.756C92.8608 120.481 92.8296 120.121 92.8796 120.019C93.1264 119.513 93.3009 121.42 93.5872 122.953C94.2081 126.279 94.0413 127.309 94.2451 128.18C94.4031 128.855 94.6158 129.635 94.8348 130.52C95.0307 131.312 95.2571 132.221 95.509 134.094C95.9654 137.488 95.4604 140.111 95.2753 140.683C95.0253 141.455 94.7534 142.173 94.3483 142.812C94.2467 142.96 94.1465 143.09 94.0449 143.221C93.9432 143.353 93.8431 143.483 93.7399 143.616" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                <path d="M71.2927 148.5C70.9235 148.1 70.5886 147.364 70.1176 146.777C69.6474 146.19 69.5457 145.354 69.293 144.683C69.0413 144.014 68.9748 143.309 68.6878 142.505C68.4318 141.788 68.301 140.965 68.1664 140.243C68.029 139.507 67.6958 138.92 67.6948 135.88C67.6944 134.515 68.1638 133.727 68.4342 133.022C68.4957 132.862 68.4685 132.688 68.5683 132.669C68.6682 132.65 68.8679 132.782 68.9874 132.934C69.5143 133.601 69.8443 134.724 70.4162 135.58C70.9251 136.341 71.4924 136.803 71.8964 137.357C72.0038 137.504 72.0976 137.674 72.149 137.56C72.5981 136.569 72.033 135.738 72.0154 133.764C72.0056 132.665 72.7694 131.817 73.191 130.929C73.5463 130.18 73.778 129.537 74.183 128.951C74.6808 128.23 74.9561 127.461 75.1584 126.64C75.4113 125.613 75.9305 125.114 76.1504 124.311C76.3513 123.576 76.5357 122.704 76.6718 121.948C76.7422 121.558 76.8403 121.027 76.8736 120.691C76.9637 119.779 77.2417 122.394 77.3945 123.165C77.5871 124.137 78.0487 125.042 78.3185 125.879C78.6418 126.882 79.5616 127.32 79.7982 128.008C80.0628 128.777 80.302 129.63 80.8391 130.437C81.7113 131.747 81.3106 134.055 81.4629 135.074C81.6668 136.438 81.4135 137.508 81.4125 137.776C81.4121 137.897 81.6778 137.911 81.8639 137.878C82.6198 137.746 83.1585 137.077 83.7642 136.523C84.3598 135.979 84.6392 135.201 85.0255 134.613C85.2477 134.275 85.4471 133.959 85.5308 133.824C85.6824 133.58 85.7164 136.814 85.6832 140.7C85.6656 142.745 85.3806 143.238 85.1803 143.489C85.0636 143.635 84.7138 143.574 84.5096 143.674C84.0027 144.343 83.6669 144.846 83.3986 145.23C83.2634 145.448 83.1303 145.714 82.7913 146.188" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              </g>
+              <path d="M34.6948 154.534C34.9498 154.341 35.6579 153.473 36.415 152.898C37.0661 152.403 37.6269 152.231 38.2646 151.89C39.064 151.464 39.6173 151.501 42.6952 151.501C44.0433 151.5 45.0007 151.96 45.767 152.143C46.4075 152.297 47.3203 152.638 47.9626 153.028C48.5613 153.392 49.0336 153.972 49.4428 154.641C50.0051 155.382 50.2347 155.722 50.4001 155.928C50.4897 156.038 50.5907 156.158 50.6948 156.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M53.6948 155.35C54.1677 154.925 54.5348 154.336 55.6377 153.385C56.3088 152.806 57.1117 152.759 58.6701 152.611C61.7763 152.314 64.0875 152.691 64.4684 152.839C65.0217 153.053 65.769 153.379 66.4819 153.921C67.0716 154.369 67.6401 154.659 68.2057 155.086C68.8237 155.552 69.5064 156.232 70.0484 156.727C70.5619 157.121 70.9567 157.449 71.2061 157.743C71.3253 157.907 71.4296 158.102 71.6948 158.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M78.6948 155.844C79.0377 155.432 79.6207 154.767 80.2169 154.283C80.8322 153.784 81.4232 153.496 82.1916 152.956C82.9064 152.453 84.8039 152.442 86.2751 152.566C86.9213 152.62 87.5466 153.021 88.3166 153.422C89.8259 154.208 90.8096 155.841 91.2216 156.437C91.7132 157.06 91.9248 157.475 92.1495 157.765C92.2693 157.917 92.4005 158.082 92.6948 158.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M98.6948 156.5C98.7691 156.167 99.1178 155.69 99.4932 155.139C99.9479 154.473 100.592 154.159 101.143 153.824C101.729 153.467 102.491 152.989 103.167 152.533C103.679 152.188 104.417 152.127 105.055 151.911C105.679 151.699 106.391 151.553 107.179 151.503C107.986 151.453 108.616 152.003 109.218 152.351C109.845 152.714 110.417 152.913 110.955 153.271C111.386 153.558 111.593 154.083 111.968 154.479C112.394 154.849 112.793 155.327 113.305 155.746C113.444 155.83 113.567 155.877 113.695 155.998" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M113.911 138.5C113.911 138.216 113.78 137.554 113.702 136.014C113.659 135.173 113.821 134.117 113.965 133.376C114.125 132.557 114.57 132.13 115.064 131.447C115.701 130.569 116.088 130.167 116.694 129.737C117.369 129.259 117.63 128.756 118.081 128.326C118.558 127.872 119.258 127.676 119.722 127.399C120.144 127.147 121.235 127.189 122.471 126.991C124.28 126.703 126.766 126.661 127.306 126.572C127.543 126.532 128.892 126.461 131.101 126.527C132.733 126.575 134.006 126.858 135.04 126.88C136.086 126.902 136.696 127.034 138.157 127.298C138.617 127.381 139.422 127.453 140.544 127.475C141.189 127.488 142.434 127.586 144.096 127.597C144.711 127.601 144.864 127.629 146.555 127.641C148.247 127.652 151.473 127.652 153.233 127.674C154.993 127.695 155.189 127.739 156.837 127.772C158.486 127.806 161.581 127.828 163.23 127.85C164.879 127.872 164.988 127.894 165.142 127.905C165.297 127.916 165.493 127.916 165.695 127.916" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M113.695 138.5C113.821 138.619 113.922 139.476 113.998 140.151C114.054 140.657 114.174 141.18 114.301 141.672C114.468 142.322 115.961 142.521 116.941 142.787C117.245 142.87 117.536 142.859 119.428 142.931C121.193 142.998 124.598 142.955 126.414 142.979C128.915 143.011 130.023 143.29 130.605 143.398C131.222 143.512 131.767 143.697 132.991 143.996C133.816 144.198 134.422 144.487 136.275 145.502C137.364 146.098 138.563 146.95 139.452 147.373C140.401 147.824 141.498 147.984 142.359 148.176C143.444 148.419 144.229 148.367 147.318 148.428C148.554 148.452 149.462 148.535 150.334 148.62C151.86 148.767 153.022 148.847 153.951 148.931C154.976 149.023 156.79 149.158 158.233 149.218C158.666 149.237 158.97 149.326 159.948 149.398C162.271 149.568 164.075 149.517 164.529 149.673C165.438 149.984 166.754 149.829 167.676 149.937C168.584 150.043 169.107 150.188 170.398 150.26C171.562 150.325 173.766 150.284 174.988 150.273C176.21 150.261 176.385 150.237 177.527 150.225C178.668 150.213 180.77 150.213 181.954 150.236C183.137 150.26 183.337 150.307 183.695 150.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M118.695 131.5C119.109 132.083 119.755 132.377 120.733 132.499C122.028 132.523 123.196 132.234 124.013 131.795C124.487 131.646 125.082 131.646 125.695 131.646" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M128.695 130.5C129.02 130.766 129.833 130.9 130.556 131.265C130.707 131.366 130.842 131.432 131.194 131.466C131.546 131.5 132.112 131.5 132.695 131.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M116.695 139.5C116.946 139.5 117.683 139.5 119.117 139.5C120.97 139.5 122.133 139.5 122.679 139.5C123.121 139.5 123.896 139.5 124.695 139.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M130.695 136.5C130.839 136.577 131.466 136.628 133.543 136.692C135.464 136.751 137.301 136.935 137.979 136.974C139.616 137.068 141.997 137.14 142.736 137.23C142.918 137.268 143.086 137.345 143.233 137.384C143.379 137.423 143.499 137.423 143.695 137.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M144.695 138.5C144.77 138.5 144.846 138.5 146.419 138.5C147.993 138.5 151.062 138.5 152.756 138.5C155.086 138.5 156.651 138.5 158.459 138.5C159.192 138.5 160.425 138.5 161.695 138.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M143.695 130.5C143.94 130.732 146.282 131 147.946 131.166C148.964 131.233 149.458 131.366 149.854 131.466C150.088 131.5 150.387 131.5 150.695 131.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M150.695 132.168C150.841 132.228 151.038 132.321 152.33 132.428C153.498 132.525 155.716 132.505 157.003 132.475C158.585 132.438 159.784 132.26 161.258 132.199C162.654 132.141 163.65 131.431 164.462 131.215C166.057 130.79 168.392 130.846 169.197 130.63C169.719 130.49 170.85 130.415 171.583 130.66C172.158 130.852 172.848 130.968 173.743 131.045C175.406 131.152 176.093 131.429 176.817 131.567C177.151 131.614 177.419 131.614 177.695 131.614" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M165.695 127.5C165.891 127.742 166.287 128.315 169.288 128.438C172.142 128.554 177.699 128.479 180.635 128.439C183.572 128.398 183.719 128.318 184.92 128.276C186.122 128.234 188.374 128.234 190.695 128.234" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M166.695 138.5C167.365 138.5 168.826 138.429 170.149 138.037C170.848 137.83 171.762 137.534 172.788 137.516C174.929 137.479 177.957 137.497 178.621 137.658C179.439 137.856 180.428 137.927 181.662 137.999C181.964 138.034 182.17 138.105 182.695 138.178" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M149.695 144.5C149.742 144.5 151.133 144.5 153.252 144.5C154.902 144.5 156.597 144.5 157.249 144.5C157.642 144.5 158.161 144.5 158.695 144.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M161.695 143.5C161.796 143.5 162.001 143.5 164.859 143.5C167.563 143.5 172.819 143.5 175.603 143.5C178.847 143.5 179.385 143.5 180.036 143.5C180.458 143.5 181.067 143.5 181.695 143.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M192.536 128.736C192.312 128.787 191.762 129.197 191.01 129.675C190.376 130.078 189.807 130.486 189.18 130.938C188.697 131.286 188.202 131.517 187.725 131.955C187.289 132.357 186.723 132.522 186.247 132.857C185.557 133.342 185.192 133.784 184.942 134.287C184.712 134.75 184.541 135.253 184.203 136.089C183.946 136.725 183.539 137.211 183.3 137.727C183.012 138.345 183.011 138.963 182.849 139.53C182.633 140.281 182.685 141.635 182.76 142.635C182.802 143.203 183.035 143.807 183.186 144.349C183.333 144.879 183.437 145.61 183.649 146.269C183.834 146.842 184.012 147.62 184.276 148.279C184.519 148.884 185.015 149.348 185.441 149.902C185.819 150.394 186.117 151.149 186.531 151.642C186.967 152.161 187.37 152.723 187.834 153.072C188.398 153.496 189.199 153.447 192.935 153.498C194.143 153.515 195.236 153.397 196.069 153.19C196.656 153.044 197.569 152.933 198.512 152.649C199.139 152.46 200.051 152.213 200.944 151.915C201.823 151.622 201.91 150.538 202.336 149.74C202.64 149.172 203.087 148.274 203.927 147.087C204.422 146.385 204.794 145.489 205.106 144.689C205.392 143.955 205.62 143.272 205.634 142.64C205.656 141.672 205.772 140.495 205.61 139.459C205.43 138.306 205.196 137.706 204.958 136.779C204.795 136.143 204.445 135.644 204.056 135.09C203.687 134.565 203.292 134.098 202.903 133.621C202.48 133.1 201.839 132.733 201.337 132.191C200.924 131.745 200.236 131.392 199.745 131.018C199.161 130.573 198.73 130.027 198.166 129.498C197.494 128.867 196.8 128.557 196.298 128.273C195.777 127.979 195.221 127.835 194.308 127.616C193.24 127.525 192.591 127.422 191.949 127.588C191.811 127.653 191.687 127.73 191.559 127.808" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M193.695 128.5C193.907 128.5 194.384 128.5 194.628 128.5C194.765 128.5 194.897 128.5 195.098 128.5C195.24 128.5 195.464 128.5 195.695 128.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M194.232 133.85C194.16 133.825 193.336 133.811 192.115 133.818C191.396 133.822 190.876 134.368 190.563 134.608C190.326 134.791 190.032 134.952 189.775 135.14C189.43 135.394 189.104 135.665 188.859 135.847C188.636 136.013 188.505 136.314 188.394 136.567C188.269 136.852 188.089 137.195 187.973 137.507C187.865 137.797 187.662 138.18 187.552 138.532C187.442 138.879 187.381 139.322 187.283 140.073C187.092 141.528 187.234 141.852 187.167 142.158C187.07 142.601 186.941 143.277 186.782 143.985C186.531 145.104 186.891 145.497 187.001 145.764C187.104 146.015 187.135 146.366 187.258 146.653C187.366 146.906 187.379 147.287 187.465 147.606C187.562 147.964 187.867 148.337 188.112 148.708C188.437 149.201 188.796 149.377 189.022 149.572C189.349 149.853 189.808 149.961 190.225 150.11C190.549 150.227 190.896 150.311 191.232 150.396C191.706 150.515 192.276 150.493 193.854 150.5C194.379 150.502 194.719 150.39 195.19 150.267C195.513 150.182 195.746 150.066 195.996 149.872C196.544 149.447 197.052 149.263 197.358 148.99C197.561 148.809 197.724 148.523 197.999 148.269C198.225 148.062 198.531 147.887 198.891 147.524C199.166 147.247 199.301 146.928 199.544 146.455C199.884 145.794 199.96 145.527 200.083 145.131C200.286 144.472 200.204 143.401 200.272 142.287C200.322 141.469 200.559 141.155 200.638 140.889C200.777 140.424 200.633 139.754 200.499 139.281C200.386 138.884 200.133 138.638 199.901 138.288C199.604 137.841 199.254 137.226 198.936 136.745C198.709 136.402 198.557 136.174 197.644 135.268C197.202 134.829 196.945 134.72 196.609 134.493C196.288 134.277 196.041 134.201 195.724 134.11C195.346 134.001 194.932 133.929 194.539 133.792C194.234 133.734 193.904 133.656 193.672 133.636C193.55 133.617 193.417 133.579 193.17 133.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M191.463 139.685C191.422 139.684 191.204 139.97 190.767 140.606C190.241 141.371 190.041 141.834 189.877 142.235C189.681 142.716 189.657 143.537 189.739 144.136C189.785 144.471 189.917 144.774 190.033 145.09C190.163 145.442 190.504 145.835 190.839 146.308C191.076 146.643 191.38 146.724 191.619 146.876C191.881 147.041 192.227 147.198 192.597 147.32C192.903 147.421 193.321 147.5 194.713 147.5C195.383 147.5 195.865 147.157 196.181 146.848C196.415 146.62 196.741 146.426 197.131 146.039C197.372 145.8 197.507 145.436 197.598 145.035C197.761 144.305 197.673 143.171 197.653 142.741C197.614 141.95 197.455 141.608 197.366 141.306C197.24 140.884 196.868 140.347 196.702 139.994C196.575 139.724 196.225 139.5 195.658 139.184C194.953 138.791 194.557 138.538 193.56 138.501C192.899 138.477 192.45 138.823 191.998 139.074C191.751 139.283 191.532 139.383 191.423 139.476C191.368 139.526 191.314 139.583 191.258 139.641" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M193.563 141.5C193.468 141.621 193.223 141.798 192.956 141.963C192.829 142.042 192.757 142.151 192.716 142.294C192.607 142.673 192.947 142.924 193.132 143.162C193.353 143.448 193.78 143.488 194.537 143.5C194.982 143.507 195.256 143.225 195.557 143.058C195.637 143.014 195.68 142.916 195.695 142.838C195.546 142.539 195.299 142.307 195.224 142.219C195.177 142.185 195.109 142.174 194.916 142.229" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M119.695 159.043C119.966 159.324 124.495 159.664 127.248 159.412C128.958 159.255 131.333 158.989 132.863 158.818C133.925 158.699 134.804 158.141 135.878 157.829C137.089 157.461 138.092 157.124 139.098 156.925C139.328 156.841 139.509 156.673 139.695 156.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M147.739 159.882C148.401 160.306 159.872 161.585 166.89 161.753C171.248 161.858 177.306 161.937 181.208 161.989C183.917 162.025 186.205 161.444 188.961 161.226C192.074 160.958 194.653 160.692 197.226 160.611C197.819 160.542 198.294 160.352 198.784 160.156" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M15.6948 161.5C16.0653 161.624 17.2716 161.958 19.0636 162.104C21.029 162.125 22.5876 162.166 23.9072 162.229C24.9039 162.25 26.5645 162.25 28.6948 162.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M31.6948 132.87C32.0762 132.954 33.311 133.159 35.1085 133.115C37.0652 132.929 38.6195 132.806 39.9383 132.729C40.9316 132.645 42.583 132.47 44.7278 132.494" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M0.5 142.25C1.39437 142.766 4.26557 144.101 8.32194 144.35C12.6875 143.931 16.1641 143.72 19.124 143.679C21.3441 143.519 25.0221 143.076 29.8897 143.749" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <g>
+                <path class="campfire-spark" d="M68.6948 87.0485C68.7945 87.1152 68.9779 87.334 69.1527 87.4603C69.2353 87.5199 69.3441 87.5032 69.42 87.4699C69.5667 87.4055 69.6297 87.2178 69.6798 87.0415C69.7056 86.9506 69.6968 86.8485 69.6638 86.7719C69.5999 86.624 69.4138 86.5605 69.2389 86.51C69.1467 86.4928 69.0475 86.4928 68.9964 86.5511C68.9453 86.6095 68.9453 86.7262 68.9453 86.8464" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                <path class="campfire-spark" d="M81.2924 76.5C81.1928 76.7568 80.8909 77.0147 80.74 77.1706C80.665 77.2481 80.6887 77.3449 80.7717 77.4009C80.9505 77.5216 81.3578 77.5122 81.5927 77.476C81.6616 77.4216 81.6284 77.2941 81.6113 77.1828C81.5942 77.0715 81.5942 76.9804 81.6948 76.8313" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                <path class="campfire-spark" d="M69.7102 51.5C69.6638 51.8 69.7088 52.2771 70.0358 52.4911C70.2236 52.5311 70.4557 52.4316 70.5753 52.2809C70.6948 52.1301 70.6948 51.9311 70.6948 51.7261" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                <path class="campfire-spark" d="M73.6314 11.6938C73.225 11.6405 72.5786 11.5588 72.1707 11.6526C71.8341 11.73 71.7597 12.0698 71.7086 12.3653C71.6808 12.5265 71.6913 12.7142 71.7755 12.8637C72.1 13.4398 73.1167 13.4984 74.4773 13.5C74.9054 13.5005 75.1273 13.1232 75.3826 12.7348C76.1618 11.549 75.2661 10.9678 75.0287 10.6986C74.8184 10.46 74.3145 10.4811 73.8897 10.5345C73.1166 10.6316 73.0534 11.423 72.985 11.7052C72.9496 11.8513 73.0514 12.014 73.1703 12.1365C73.4578 12.339 73.7998 12.4748 74.1394 12.5557C74.3104 12.5832 74.4789 12.5832 74.6525 12.5832" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                <path class="campfire-spark" d="M98.4504 1.2335C98.2743 1.35453 98.0369 1.50765 97.7999 1.72082C97.6876 1.82191 97.6803 1.99451 97.7092 2.13296C97.7381 2.27141 97.8262 2.39243 98.0036 2.45478C98.181 2.51713 98.445 2.51713 98.6251 2.44149C99.16 1.87715 99.6054 1.38754 99.6948 1.11339C99.6961 0.960272 99.6081 0.77873 99.3396 0.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Row 2: Opens On tile (67%) | Open Now tile (33%) -->
+        <div class="info-row info-row--bottom">
+          <div class="info-tile-days reveal" style="--reveal-delay: 80ms">
+            <p class="info-tile-label">Opens On</p>
+            <p class="info-tile-value" id="infoDaysValue">Monday - Sunday</p>
+
+            <!-- Exact supplied Illustrations/Tree Illustration.svg -->
+            <svg class="info-tree" viewBox="0 0 61 117" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M35 115.665C37.08 114.681 36.8571 114.128 36.8571 114.128C36.8571 116.341 37.8476 116.279 38.3429 115.972H48" stroke="white"/>
+              <path d="M35 0.12793C28.4857 24.7606 24.2857 30.3856 23 30.119H32.4286" stroke="white"/>
+              <path d="M35 0.12793C40.9714 24.7606 44.8214 30.3856 46 30.119H37.3571" stroke="white"/>
+              <path d="M30 30.1279C21.3143 58.045 15.7143 64.42 14 64.1178H26.5714" stroke="white"/>
+              <path d="M41 30.1279C48.6 58.045 53.5 64.42 55 64.1178H44" stroke="white"/>
+              <path d="M23.1148 64.1279C17.541 80.6901 12.0492 83.8447 10 83.3518C38.8525 88.3796 55.3552 85.4467 60 83.3518C49.5082 73.8878 48.2514 66.5925 48.9344 64.1279" stroke="white"/>
+              <path d="M32 86.1279V114.128" stroke="white"/>
+              <path d="M37 89.1279V114.128" stroke="white"/>
+              <path d="M0 116.093H28.9506C32.0617 114.769 32.5514 112.231 32.4074 111.128C33.4444 116.866 35 116.093 35 116.093" stroke="white"/>
+            </svg>
+          </div>
+
+          <a href="#mapSection" class="info-tile-open reveal" style="--reveal-delay: 160ms" id="infoOpenTile" aria-label="View location and opening hours">
+            <!-- Exact supplied Illustrations/Icons/location-pin.svg -->
+            <svg class="info-pin-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M32 2C19.300 2 10 11.500 10 24c0 13 14 28 19.500 36.500a3 3 0 0 0 5 0C40 52 54 37 54 24 54 11.500 44.700 2 32 2Zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z"/>
+            </svg>
+            <span class="info-open-status" id="infoOpenStatus">Open<br />Now</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 6 & 7: Enquiry ("Have an Event in Mind?") + Overlapping Tall Map -->
+      <section class="enquiry-map-section" id="enquiry" aria-labelledby="enquiryHeading">
+        <div class="enquiry-heading-wrap reveal">
+          <h2 class="enquiry-heading" id="enquiryHeading">
+            <span class="enquiry-heading-sharp">Have an Event in<br />Mind?</span>
+            <span class="enquiry-heading-blur" aria-hidden="true">Have an Event in<br />Mind?</span>
+          </h2>
+        </div>
+
+        <form class="enquiry-form reveal" id="enquiryForm" style="--reveal-delay: 80ms" novalidate>
+          <!-- Single unified Email & Message card tucked behind the tall map -->
+          <div class="enquiry-card-wrap">
+            <div class="enquiry-card" id="enquiryCard">
+              <!-- Hidden honeypot anti-spam field for Web3Forms -->
+              <input type="checkbox" name="botcheck" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <label for="enquiryCombined" class="enquiry-placeholder" id="enquiryPlaceholder">
+                Email &amp;<br />Message
+              </label>
+              <textarea
+                id="enquiryCombined"
+                name="message"
+                class="enquiry-textarea"
+                rows="3"
+                aria-label="Email and Message"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="enquiry-submit" id="enquirySubmitBtn">
+              Send Message
+            </button>
+          </div>
+        </form>
+
+        <!-- Tall rounded Google Maps card overlapping the bottom edge of the card -->
+        <div class="map-section" id="mapSection" aria-label="Our Location">
+          <div class="map-card reveal" style="--reveal-delay: 140ms">
+            <iframe
+              class="map-iframe"
+              title="Shiv Shankar Tent House location on Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14437.664040114309!2d75.83033344028468!3d25.222909517927256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396f9b006364a863%3A0xd47501da500e9402!2sShiv%20Sankar%20Tent%20House!5e0!3m2!1sen!2sin!4v1798526117917!5m2!1sen!2sin"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+
+            <button
+              type="button"
+              class="map-popup-btn"
+              id="mapPopupBtn"
+              aria-haspopup="dialog"
+              aria-controls="mapModal"
+            >
+              <!-- Exact supplied Illustrations/Icons/location-pin.svg -->
+              <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M32 2C19.300 2 10 11.500 10 24c0 13 14 28 19.500 36.500a3 3 0 0 0 5 0C40 52 54 37 54 24 54 11.500 44.700 2 32 2Zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z"/>
+              </svg>
+              <span>Find us</span>
+            </button>
+          </div>
+
+          <p class="enquiry-status" id="enquiryStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Temporary dark surface below map for upcoming Footer & reveal effect -->
+      <section class="next-section-preview" aria-label="Footer placeholder">
+        <p class="next-section-label reveal">Footer — Next</p>
+        <p class="next-section-note reveal" style="--reveal-delay: 100ms">
+          Contact block, footer reveal effect, and closing tent illustration will continue right here.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================================================================
+       Floating Action Buttons (Hi + Wp) — hidden on hero, visible on scroll
+       ================================================================ -->
+  <div class="floating-actions" id="floatingActions" aria-label="Quick actions" aria-hidden="true">
+    <button
+      type="button"
+      class="fab fab--lang"
+      id="fabLangBtn"
+      tabindex="-1"
+      aria-label="Switch language to Hindi"
+    >
+      Hi
+    </button>
+    <button
+      type="button"
+      class="fab fab--wp"
+      id="fabWhatsappBtn"
+      tabindex="-1"
+      aria-haspopup="dialog"
+      aria-controls="whatsappModal"
+      aria-label="Chat on WhatsApp"
+    >
+      <img src="./Illustrations/Icons/whatsapp.svg" alt="" class="fab-wp-icon" width="22" height="22" />
+      <span>Wp</span>
+    </button>
+  </div>
+
+  <!-- ================================================================
+       WhatsApp Confirmation Popup (shared across all WhatsApp CTAs)
+       ================================================================ -->
+  <div
+    class="modal-backdrop"
+    id="whatsappModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="whatsappModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="whatsappModalClose" aria-label="Close popup">&times;</button>
+      <div class="modal-icon" aria-hidden="true">
+        <img src="./Illustrations/Icons/whatsapp.svg" alt="" width="22" height="22" />
+      </div>
+      <h2 class="modal-title" id="whatsappModalTitle">Chat on WhatsApp</h2>
+      <p class="modal-desc" id="whatsappModalDesc">
+        Start a quick conversation with Shiv Shankar Tent House for availability and pricing.
+      </p>
+      <a
+        href="https://wa.me/910000000000"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="modal-primary-btn"
+        id="whatsappContinueLink"
+      >
+        Continue on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Map Confirmation Popup (matches WhatsApp dark modal style)
+       ================================================================ -->
+  <div
+    class="modal-backdrop"
+    id="mapModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mapModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="mapModalClose" aria-label="Close popup">&times;</button>
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="currentColor">
+          <path fill-rule="evenodd" d="M32 2C19.300 2 10 11.500 10 24c0 13 14 28 19.500 36.500a3 3 0 0 0 5 0C40 52 54 37 54 24 54 11.500 44.700 2 32 2Zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="mapModalTitle">Find us</h2>
+      <p class="modal-desc">
+        Open Shiv Shankar Tent House directions in Google Maps.
+      </p>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=25.2229095,75.8303334"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="modal-primary-btn"
+        id="mapContinueLink"
+      >
+        View on Google Maps
+      </a>
+    </div>
+  </div>
+
+  <!-- Subtle feedback toast for phone number copy -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
