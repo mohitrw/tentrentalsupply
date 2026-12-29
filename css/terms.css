@@ -28,6 +28,7 @@
   font-size: calc(14 * var(--px));
   line-height: 1.55;
   color: #2b2b2b;
+  text-align: justify;
 }
 
 /* Accordion List */
