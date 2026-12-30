@@ -33,6 +33,13 @@
       bookModalTitle: "Send Booking Enquiry",
       bookModalDesc:
         "Continue by sending your selected items to our WhatsApp number. Your full item list and estimated per-day total will automatically appear in the message box so you can review and send it directly.",
+      bookNameLabel: "Your Name",
+      bookNamePlaceholder: "Enter your full name",
+      bookPhoneLabel: "Phone Number",
+      bookPhonePlaceholder: "Enter your phone number",
+      bookAddressLabel: "Event / Delivery Address",
+      bookAddressPlaceholder: "Enter full address where items are needed",
+      bookHint: "Please enter your name, phone number, and address to continue.",
       bookContinue: "Continue on WhatsApp",
       waTitle: "Chat on WhatsApp",
       waDesc: "Start a quick conversation with Shiv Shankar Tent House for availability and pricing.",
@@ -73,6 +80,13 @@
       bookModalTitle: "व्हाट्सऐप पर बुकिंग भेजें",
       bookModalDesc:
         "जारी रखने पर आपका व्हाट्सऐप खुलेगा और आपके चुने गए सभी सामान व अनुमानित प्रति-दिन कुल राशि अपने आप संदेश में लिखकर आ जाएगी। आप जाँचकर सीधे हमें भेज सकते हैं।",
+      bookNameLabel: "आपका नाम",
+      bookNamePlaceholder: "अपना पूरा नाम लिखें",
+      bookPhoneLabel: "फ़ोन नंबर",
+      bookPhonePlaceholder: "अपना फ़ोन नंबर लिखें",
+      bookAddressLabel: "कार्यक्रम / डिलीवरी का पता",
+      bookAddressPlaceholder: "जहाँ सामान चाहिए वह पूरा पता लिखें",
+      bookHint: "जारी रखने के लिए कृपया नाम, फ़ोन नंबर और पता भरें।",
       bookContinue: "व्हाट्सऐप पर जारी रखें",
       waTitle: "व्हाट्सऐप पर बात करें",
       waDesc: "उपलब्धता और कीमत के लिए शिव शंकर टेंट हाउस से तुरंत बात करें।",
@@ -111,6 +125,10 @@
   const bookModal = document.getElementById("bookModal");
   const bookModalClose = document.getElementById("bookModalClose");
   const bookContinueLink = document.getElementById("bookContinueLink");
+  const bookNameInput = document.getElementById("bookNameInput");
+  const bookPhoneInput = document.getElementById("bookPhoneInput");
+  const bookAddressInput = document.getElementById("bookAddressInput");
+  const bookHint = document.getElementById("bookHint");
   const whatsappModal = document.getElementById("whatsappModal");
   const whatsappModalClose = document.getElementById("whatsappModalClose");
   const whatsappContinueLink = document.getElementById("whatsappContinueLink");
@@ -123,6 +141,10 @@
   document.querySelectorAll("[data-copy]").forEach((el) => {
     const key = el.getAttribute("data-copy");
     if (copy[key] !== undefined) el.textContent = copy[key];
+  });
+  document.querySelectorAll("[data-placeholder-copy]").forEach((el) => {
+    const key = el.getAttribute("data-placeholder-copy");
+    if (copy[key] !== undefined) el.setAttribute("placeholder", copy[key]);
   });
   const grandLabelEl = document.getElementById("cartGrandLabel");
   if (grandLabelEl) grandLabelEl.innerHTML = copy.grandTotal.replace("\n", "<br />");
@@ -155,11 +177,14 @@
     };
   }
 
+  const clampQty = (v) => Math.max(1, Math.min(120, parseInt(v, 10) || 1));
+
   function sumItems(items) {
     return items.reduce(
       (acc, item) => {
+        const qty = clampQty(item.qty);
         const range = parseRateRange(item.rateEn || item.rateHi);
-        return { min: acc.min + range.min, max: acc.max + range.max };
+        return { min: acc.min + range.min * qty, max: acc.max + range.max * qty };
       },
       { min: 0, max: 0 }
     );
@@ -171,7 +196,17 @@
     return `₹${range.min}–₹${range.max}`;
   }
 
+  function getCustomerDetails() {
+    const name = bookNameInput ? bookNameInput.value.trim() : "";
+    const phone = bookPhoneInput ? bookPhoneInput.value.trim() : "";
+    const address = bookAddressInput ? bookAddressInput.value.trim() : "";
+    const phoneDigits = phone.replace(/\D/g, "").length;
+    const valid = name.length > 0 && phoneDigits >= 7 && address.length > 0;
+    return { name, phone, address, valid };
+  }
+
   function buildWhatsAppBookingUrl(items) {
+    const { name, phone, address } = getCustomerDetails();
     const caterer = items.filter((it) => it.category === "caterer");
     const events = items.filter((it) => it.category === "event");
     const lines = [
@@ -180,10 +215,20 @@
         : "Hello Shiv Shankar Tent House, I would like to book the following items:"
     ];
 
+    if (name || phone || address) {
+      lines.push(
+        "",
+        isHi ? `नाम: ${name}` : `Name: ${name}`,
+        isHi ? `फ़ोन: ${phone}` : `Phone: ${phone}`,
+        isHi ? `पता: ${address}` : `Address: ${address}`
+      );
+    }
+
     if (caterer.length) {
       lines.push("", isHi ? "— कैटरिंग का सामान —" : "— Caterer Items —");
       caterer.forEach((it, i) => {
-        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} (${isHi ? it.rateHi : it.rateEn})`);
+        const qty = clampQty(it.qty);
+        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} × ${qty} (${isHi ? it.rateHi : it.rateEn})`);
       });
       lines.push(`${copy.total}: ${formatTotal(sumItems(caterer))}`);
     }
@@ -191,7 +236,8 @@
     if (events.length) {
       lines.push("", isHi ? "— इवेंट आइटम्स —" : "— Event Items —");
       events.forEach((it, i) => {
-        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} (${isHi ? it.rateHi : it.rateEn})`);
+        const qty = clampQty(it.qty);
+        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} × ${qty} (${isHi ? it.rateHi : it.rateEn})`);
       });
       lines.push(`${copy.total}: ${formatTotal(sumItems(events))}`);
     }
@@ -204,9 +250,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render Cart Categories, Totals & Grand Total
+     Render Cart Categories, Live Quantity Controls, Totals & Grand Total
      ------------------------------------------------------------------------ */
-  function createCategorySection(title, items) {
+  function syncTotalsOnly() {
+    const items = readCart();
+    const caterer = items.filter((it) => it && it.category === "caterer");
+    const events = items.filter((it) => it && it.category === "event");
+
+    const catTotalEl = document.querySelector('[data-subtotal-cat="caterer"]');
+    const evtTotalEl = document.querySelector('[data-subtotal-cat="event"]');
+    if (catTotalEl) catTotalEl.textContent = formatTotal(sumItems(caterer));
+    if (evtTotalEl) evtTotalEl.textContent = formatTotal(sumItems(events));
+
+    if (grandTotalEl) grandTotalEl.textContent = formatTotal(sumItems(items));
+    syncBookFormState();
+  }
+
+  function createCategorySection(title, items, categoryKey) {
+    const qtyLabel = isHi ? "मात्रा" : "Quantity";
     const section = document.createElement("section");
     section.className = "cart-category";
 
@@ -219,13 +280,16 @@
     ul.className = "cart-list";
 
     items.forEach((item) => {
+      const qty = clampQty(item.qty);
+      const itemLabel = isHi ? item.nameHi : item.nameEn;
+
       const li = document.createElement("li");
       li.className = "cart-row";
       li.innerHTML = `
         <div class="cart-row-inner">
-          <span class="cart-item-name">${isHi ? item.nameHi : item.nameEn}</span>
+          <span class="cart-item-name">${itemLabel}</span>
           <span class="cart-item-rate">${isHi ? item.rateHi : item.rateEn}</span>
-          <button type="button" class="cart-delete-btn" aria-label="${copy.removeAria}: ${isHi ? item.nameHi : item.nameEn}">
+          <button type="button" class="cart-delete-btn" aria-label="${copy.removeAria}: ${itemLabel}">
             <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
               <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
                 <path d="M7 9h50"/>
@@ -234,7 +298,47 @@
             </svg>
           </button>
         </div>
+        <div class="qty-collapse is-open">
+          <div class="qty-collapse-inner">
+            <div class="qty-pill" role="group" aria-label="${qtyLabel}: ${itemLabel}">
+              <button type="button" class="qty-seg-left" aria-label="${isHi ? "मात्रा बढ़ाएँ" : "Increase quantity"}: ${itemLabel}">
+                <span>${qtyLabel}</span>
+                <span class="qty-plus-glyph" aria-hidden="true">+</span>
+              </button>
+              <button type="button" class="qty-seg-num" aria-label="${isHi ? "1 से 120 तक चुनें" : "Choose quantity from 1 to 120"}">${qty}</button>
+              <button type="button" class="qty-seg-minus" aria-label="${isHi ? "मात्रा घटाएँ" : "Decrease quantity"}: ${itemLabel}">&minus;</button>
+            </div>
+          </div>
+        </div>
       `;
+
+      const plusBtn = li.querySelector(".qty-seg-left");
+      const numBtn = li.querySelector(".qty-seg-num");
+      const minusBtn = li.querySelector(".qty-seg-minus");
+
+      const updateItemQty = (nextQty) => {
+        const val = clampQty(nextQty);
+        item.qty = val;
+        numBtn.textContent = String(val);
+        const all = readCart().map((entry) =>
+          entry.id === item.id ? { ...entry, qty: val } : entry
+        );
+        writeCart(all);
+        syncTotalsOnly();
+      };
+
+      plusBtn.addEventListener("click", () => updateItemQty(clampQty(item.qty) + 1));
+      minusBtn.addEventListener("click", () => updateItemQty(clampQty(item.qty) - 1));
+      numBtn.addEventListener("click", () => {
+        if (typeof window.openQtyPicker === "function") {
+          window.openQtyPicker({
+            itemName: itemLabel,
+            currentQty: clampQty(item.qty),
+            trigger: numBtn,
+            onSelect: (chosen) => updateItemQty(chosen)
+          });
+        }
+      });
 
       const delBtn = li.querySelector(".cart-delete-btn");
       delBtn.addEventListener("click", () => {
@@ -253,7 +357,7 @@
 
     const subtotal = document.createElement("div");
     subtotal.className = "cart-subtotal-row";
-    subtotal.innerHTML = `<span>${copy.total}</span><span>${formatTotal(sumItems(items))}</span>`;
+    subtotal.innerHTML = `<span>${copy.total}</span><span data-subtotal-cat="${categoryKey}">${formatTotal(sumItems(items))}</span>`;
     section.appendChild(subtotal);
 
     const rule = document.createElement("div");
@@ -281,15 +385,13 @@
       `;
       contentEl.appendChild(empty);
     } else {
-      if (caterer.length) contentEl.appendChild(createCategorySection(copy.catererTitle, caterer));
-      if (events.length) contentEl.appendChild(createCategorySection(copy.eventTitle, events));
+      if (caterer.length) contentEl.appendChild(createCategorySection(copy.catererTitle, caterer, "caterer"));
+      if (events.length) contentEl.appendChild(createCategorySection(copy.eventTitle, events, "event"));
     }
 
     if (grandTotalEl) grandTotalEl.textContent = formatTotal(sumItems(items));
     if (bookItemsBtn) bookItemsBtn.disabled = items.length === 0;
-    if (bookContinueLink && items.length) {
-      bookContinueLink.setAttribute("href", buildWhatsAppBookingUrl(items));
-    }
+    syncBookFormState();
   }
 
   /* ------------------------------------------------------------------------
@@ -319,12 +421,44 @@
   if (addMoreModalClose) addMoreModalClose.addEventListener("click", () => closeModal(addMoreModal));
   if (addMoreModal) addMoreModal.addEventListener("click", (e) => { if (e.target === addMoreModal) closeModal(addMoreModal); });
 
+  function syncBookFormState() {
+    const items = readCart();
+    const { valid } = getCustomerDetails();
+    const canContinue = valid && items.length > 0;
+
+    if (bookContinueLink) {
+      bookContinueLink.classList.toggle("is-disabled", !canContinue);
+      bookContinueLink.setAttribute("aria-disabled", String(!canContinue));
+      bookContinueLink.setAttribute("tabindex", canContinue ? "0" : "-1");
+      if (canContinue) {
+        bookContinueLink.setAttribute("href", buildWhatsAppBookingUrl(items));
+      } else {
+        bookContinueLink.removeAttribute("href");
+      }
+    }
+    if (bookHint) bookHint.classList.toggle("is-ready", valid);
+  }
+
+  [bookNameInput, bookPhoneInput, bookAddressInput].forEach((input) => {
+    if (input) input.addEventListener("input", syncBookFormState);
+  });
+
+  if (bookContinueLink) {
+    bookContinueLink.addEventListener("click", (e) => {
+      if (!getCustomerDetails().valid || readCart().length === 0) {
+        e.preventDefault();
+        syncBookFormState();
+      }
+    });
+  }
+
   if (bookItemsBtn) {
     bookItemsBtn.addEventListener("click", () => {
       const items = readCart();
       if (!items.length) return;
-      if (bookContinueLink) bookContinueLink.setAttribute("href", buildWhatsAppBookingUrl(items));
+      syncBookFormState();
       openModal(bookModal, bookModalClose, bookItemsBtn);
+      if (bookNameInput && !bookNameInput.value.trim()) bookNameInput.focus();
     });
   }
   if (bookModalClose) bookModalClose.addEventListener("click", () => closeModal(bookModal));

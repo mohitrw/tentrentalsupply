@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .caterer-shell {
-  background-color: #e9e9e9;
+  background-color: #e7e7e7;
   color: #161616;
 }
 
@@ -16,7 +16,7 @@
 /* Keep main page content comfortably below the fixed 108px header */
 .caterer-main {
   padding-top: calc(108 * var(--px));
-  background-color: #e9e9e9;
+  background-color: #e7e7e7;
 }
 
 /* ---- Intro / Heading ---- */

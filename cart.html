@@ -21,6 +21,7 @@
 
   <link rel="stylesheet" href="./css/styles.css" />
   <link rel="stylesheet" href="./css/cart.css" />
+  <link rel="stylesheet" href="./css/qty.css" />
   <link rel="stylesheet" href="./css/caterer-desktop.css" />
   <link rel="stylesheet" href="./css/cart-desktop.css" />
 </head>
@@ -237,12 +238,61 @@
       <p class="modal-desc" data-copy="bookModalDesc">
         Continue by sending your selected items to our WhatsApp number. Your full item list and estimated per-day total will automatically appear in the message box so you can review and send it directly.
       </p>
+
+      <div class="book-fields">
+        <div class="book-field">
+          <label for="bookNameInput" class="book-label" data-copy="bookNameLabel">Your Name</label>
+          <input
+            type="text"
+            id="bookNameInput"
+            class="book-input"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            data-placeholder-copy="bookNamePlaceholder"
+            required
+          />
+        </div>
+
+        <div class="book-field">
+          <label for="bookPhoneInput" class="book-label" data-copy="bookPhoneLabel">Phone Number</label>
+          <input
+            type="tel"
+            id="bookPhoneInput"
+            class="book-input"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="Enter your phone number"
+            data-placeholder-copy="bookPhonePlaceholder"
+            required
+          />
+        </div>
+
+        <div class="book-field">
+          <label for="bookAddressInput" class="book-label" data-copy="bookAddressLabel">Event / Delivery Address</label>
+          <textarea
+            id="bookAddressInput"
+            class="book-input book-textarea"
+            rows="2"
+            autocomplete="street-address"
+            placeholder="Enter full address where items are needed"
+            data-placeholder-copy="bookAddressPlaceholder"
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <p class="book-hint" id="bookHint" data-copy="bookHint">
+        Please enter your name, phone number, and address to continue.
+      </p>
+
       <a
         href="https://wa.me/910000000000"
         target="_blank"
         rel="noopener noreferrer"
-        class="modal-primary-btn"
+        class="modal-primary-btn is-disabled"
         id="bookContinueLink"
+        aria-disabled="true"
+        tabindex="-1"
         data-copy="bookContinue"
       >
         Continue on WhatsApp
@@ -277,6 +327,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/config.js"></script>
+  <script src="./js/qty-picker.js"></script>
   <script src="./js/cart.js"></script>
 </body>
 </html>

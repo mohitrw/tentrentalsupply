@@ -134,23 +134,25 @@
     }
   };
 
+  const clampQty = (v) => Math.max(1, Math.min(120, parseInt(v, 10) || 1));
+
   let otherItems = readCart().filter((entry) => entry && entry.category !== CATEGORY);
-  let selectedIds = new Set(
+  let selectedMap = new Map(
     readCart()
       .filter((entry) => entry && entry.category === CATEGORY && entry.id)
-      .map((entry) => entry.id)
+      .map((entry) => [entry.id, clampQty(entry.qty)])
   );
 
   function persistCart() {
     otherItems = readCart().filter((entry) => entry && entry.category !== CATEGORY);
-    const mine = CATERER_ITEMS.filter((it) => selectedIds.has(it.id)).map((it) => ({
+    const mine = CATERER_ITEMS.filter((it) => selectedMap.has(it.id)).map((it) => ({
       id: it.id,
       category: CATEGORY,
       nameEn: it.en,
       nameHi: it.hi,
       rateEn: it.rateEn,
       rateHi: it.rateHi,
-      qty: 1
+      qty: clampQty(selectedMap.get(it.id))
     }));
     try {
       sessionStorage.setItem(CART_KEY, JSON.stringify([...otherItems, ...mine]));
@@ -158,7 +160,7 @@
   }
 
   function syncCartButton() {
-    const count = otherItems.length + selectedIds.size;
+    const count = otherItems.length + selectedMap.size;
     if (!viewCartBtn) return;
     const isCovered = fabBar && fabBar.classList.contains("is-covered");
     const shouldShow = count > 0;
@@ -169,24 +171,28 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render 21 Checklist Rows (with exact supplied Tick.svg path)
+     Render 21 Checklist Rows (Tick.svg + overlapping Quantity + | N | – pill)
      ------------------------------------------------------------------------ */
   function renderItems() {
     if (!listEl) return;
+    const qtyLabel = isHi ? "मात्रा" : "Quantity";
     const frag = document.createDocumentFragment();
     CATERER_ITEMS.forEach((item, idx) => {
       const li = document.createElement("li");
       li.className = "caterer-row reveal";
       li.style.setProperty("--reveal-delay", `${Math.min(idx * 25, 220)}ms`);
 
-      const checked = selectedIds.has(item.id);
+      const checked = selectedMap.has(item.id);
+      const currentQty = checked ? clampQty(selectedMap.get(item.id)) : 1;
+      const itemLabel = isHi ? item.hi : item.en;
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "caterer-item-btn";
       btn.setAttribute("aria-pressed", String(checked));
       btn.setAttribute("data-item-id", item.id);
       btn.innerHTML = `
-        <span class="caterer-item-name">${isHi ? item.hi : item.en}</span>
+        <span class="caterer-item-name">${itemLabel}</span>
         <span class="caterer-item-rate">${isHi ? item.rateHi : item.rateEn}</span>
         <span class="caterer-checkbox" aria-hidden="true">
           <svg class="caterer-tick" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -195,19 +201,66 @@
         </span>
       `;
 
+      const qtyWrap = document.createElement("div");
+      qtyWrap.className = `qty-collapse${checked ? " is-open" : ""}`;
+      qtyWrap.setAttribute("aria-hidden", String(!checked));
+      qtyWrap.innerHTML = `
+        <div class="qty-collapse-inner">
+          <div class="qty-pill" role="group" aria-label="${qtyLabel}: ${itemLabel}">
+            <button type="button" class="qty-seg-left" aria-label="${isHi ? "मात्रा बढ़ाएँ" : "Increase quantity"}: ${itemLabel}">
+              <span>${qtyLabel}</span>
+              <span class="qty-plus-glyph" aria-hidden="true">+</span>
+            </button>
+            <button type="button" class="qty-seg-num" aria-label="${isHi ? "1 से 120 तक चुनें" : "Choose quantity from 1 to 120"}">${currentQty}</button>
+            <button type="button" class="qty-seg-minus" aria-label="${isHi ? "मात्रा घटाएँ" : "Decrease quantity"}: ${itemLabel}">&minus;</button>
+          </div>
+        </div>
+      `;
+
+      const plusBtn = qtyWrap.querySelector(".qty-seg-left");
+      const numBtn = qtyWrap.querySelector(".qty-seg-num");
+      const minusBtn = qtyWrap.querySelector(".qty-seg-minus");
+
+      const updateQty = (nextQty) => {
+        const val = clampQty(nextQty);
+        selectedMap.set(item.id, val);
+        numBtn.textContent = String(val);
+        persistCart();
+        syncCartButton();
+      };
+
       btn.addEventListener("click", () => {
-        if (selectedIds.has(item.id)) {
-          selectedIds.delete(item.id);
+        if (selectedMap.has(item.id)) {
+          selectedMap.delete(item.id);
           btn.setAttribute("aria-pressed", "false");
+          qtyWrap.classList.remove("is-open");
+          qtyWrap.setAttribute("aria-hidden", "true");
         } else {
-          selectedIds.add(item.id);
+          selectedMap.set(item.id, 1);
+          numBtn.textContent = "1";
           btn.setAttribute("aria-pressed", "true");
+          qtyWrap.classList.add("is-open");
+          qtyWrap.setAttribute("aria-hidden", "false");
         }
         persistCart();
         syncCartButton();
       });
 
+      plusBtn.addEventListener("click", () => updateQty((selectedMap.get(item.id) || 1) + 1));
+      minusBtn.addEventListener("click", () => updateQty((selectedMap.get(item.id) || 1) - 1));
+      numBtn.addEventListener("click", () => {
+        if (typeof window.openQtyPicker === "function") {
+          window.openQtyPicker({
+            itemName: itemLabel,
+            currentQty: selectedMap.get(item.id) || 1,
+            trigger: numBtn,
+            onSelect: (chosen) => updateQty(chosen)
+          });
+        }
+      });
+
       li.appendChild(btn);
+      li.appendChild(qtyWrap);
       frag.appendChild(li);
     });
     listEl.appendChild(frag);
