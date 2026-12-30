@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Cart Page)
+   Loads after css/caterer-desktop.css; zero changes to mobile/portrait tablet.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  .cart-shell {
+    max-width: none;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .cart-main {
+    padding-top: var(--cat-desk-header-h);
+  }
+
+  .cart-intro {
+    max-width: 960px;
+    margin-inline: auto;
+    padding: clamp(48px, 5vw, 76px) var(--cat-desk-pad-x) clamp(24px, 2.5vw, 36px);
+  }
+
+  .cart-title {
+    font-size: clamp(50px, 4.8vw, 72px);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .cart-title::after {
+    left: 8px;
+    width: clamp(104px, 10vw, 148px);
+    height: 2.5px;
+  }
+
+  .cart-note {
+    font-size: clamp(14px, 1.15vw, 16px);
+    max-width: 760px;
+    line-height: 1.6;
+  }
+
+  .cart-content {
+    max-width: 960px;
+    margin-inline: auto;
+    padding: clamp(10px, 1.4vw, 22px) var(--cat-desk-pad-x) clamp(48px, 5vw, 72px);
+  }
+
+  .cart-category {
+    margin-bottom: clamp(32px, 3.2vw, 48px);
+  }
+
+  .cart-category-title {
+    font-size: clamp(23px, 2vw, 28px);
+    margin-bottom: 14px;
+  }
+
+  .cart-row::after,
+  .cart-double-rule {
+    width: 100%;
+  }
+
+  .cart-row-inner {
+    min-height: clamp(58px, 4.8vw, 68px);
+    padding: 14px 8px;
+    gap: 18px;
+  }
+
+  .cart-item-name {
+    font-size: clamp(17px, 1.3vw, 19.5px);
+  }
+
+  .cart-item-rate {
+    font-size: clamp(16px, 1.25vw, 18.5px);
+  }
+
+  .cart-delete-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cart-delete-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cart-subtotal-row {
+    padding: 16px 8px 14px;
+    font-size: clamp(18.5px, 1.45vw, 22px);
+  }
+
+  .cart-empty {
+    padding: 56px 24px 40px;
+  }
+
+  .cart-empty-title {
+    font-size: clamp(21px, 1.7vw, 26px);
+  }
+
+  .cart-empty-desc {
+    font-size: clamp(15px, 1.2vw, 17px);
+  }
+
+  /* Balanced right-aligned scrollable action buttons on desktop */
+  .cart-actions {
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .cart-action-btn {
+    flex: 0 0 auto;
+    min-width: clamp(180px, 15vw, 220px);
+    height: clamp(50px, 4vw, 56px);
+    padding-inline: 30px;
+    border-radius: 14px;
+    font-size: clamp(15.5px, 1.2vw, 17.5px);
+  }
+
+  /* Wide Grand Total band aligned cleanly with the 960px Cart column */
+  .cart-grand-total {
+    padding: clamp(28px, 3vw, 44px) max(var(--cat-desk-pad-x), calc((100vw - 960px) / 2 + var(--cat-desk-pad-x)));
+  }
+
+  .cart-grand-inner,
+  .cart-grand-row {
+    width: 100%;
+  }
+
+  /* Ensure desktop Cart normal-flow footer aligns cleanly with wide desktop shell */
+  .cart-footer {
+    width: 100%;
+  }
+
+  .cart-footer .footer-contact {
+    padding: clamp(44px, 4.8vw, 72px) max(var(--cat-desk-pad-x), calc((100vw - 960px) / 2 + var(--cat-desk-pad-x))) clamp(28px, 3vw, 44px);
+  }
+
+  .cart-footer .caterer-footer-bottom {
+    padding-inline: max(var(--cat-desk-pad-x), calc((100vw - 960px) / 2 + var(--cat-desk-pad-x)));
+  }
+
+  .cart-footer .caterer-footer-script {
+    font-size: clamp(46px, 4.6vw, 70px);
+  }
+
+  .cart-footer .caterer-footer-sub {
+    font-size: clamp(14px, 1.2vw, 17px);
+    padding-left: clamp(120px, 12vw, 186px);
+  }
+}

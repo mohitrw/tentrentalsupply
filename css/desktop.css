@@ -1,0 +1,810 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Homepage)
+   Strictly scoped to PC, laptop & horizontal tablet views.
+   Mobile and vertical/portrait tablet views remain 100% untouched.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  :root {
+    --shell-max: 100vw;
+    --shell-w: 100vw;
+    --px: 1px;
+    --desk-header-h: clamp(76px, 6vw, 102px);
+    --desk-pad-x: clamp(32px, 5vw, 84px);
+  }
+
+  .page-shell {
+    max-width: none;
+    width: 100%;
+    box-shadow: none;
+    overflow-x: clip;
+  }
+
+  /* ------------------------------------------------------------------------
+     Fixed Header (full-width, 50/50 matching hero split, single-line brand)
+     ------------------------------------------------------------------------ */
+  .site-header {
+    left: 0;
+    transform: translate3d(0, 0, 0);
+    max-width: none;
+    width: 100%;
+    height: var(--desk-header-h);
+    grid-template-columns: 1fr 1fr;
+    background-color: rgba(11, 11, 11, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .site-header.is-hidden {
+    transform: translate3d(0, -105%, 0);
+  }
+
+  .header-logo-link {
+    padding-left: var(--desk-pad-x);
+  }
+
+  .header-logo {
+    width: clamp(68px, 5.6vw, 90px);
+  }
+
+  .header-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 0.9vw, 14px);
+    padding-right: var(--desk-pad-x);
+    padding-left: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .header-brand-shiv {
+    align-self: center;
+    margin-left: 0;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.15;
+  }
+
+  .header-brand-shiv::after {
+    display: none;
+  }
+
+  .header-brand-shankar {
+    margin-top: 0;
+    margin-left: 0;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.15;
+  }
+
+  .header-brand-shankar::after {
+    right: 0;
+    bottom: -2px;
+    width: 72%;
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero Section (50/50 split: #070707 left | 2x2 B&W collage right)
+     ------------------------------------------------------------------------ */
+  .hero-columns {
+    grid-template-columns: 1fr 1fr;
+    min-height: clamp(560px, 88vh, 880px);
+  }
+
+  .hero-left {
+    padding-top: calc(var(--desk-header-h) + clamp(32px, 5vh, 64px));
+    padding-bottom: clamp(28px, 4vh, 48px);
+    justify-content: space-between;
+  }
+
+  .hero-intro {
+    padding-left: var(--desk-pad-x);
+    padding-right: clamp(24px, 3vw, 48px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(18px, 1.85vw, 28px);
+    line-height: 1.42;
+    max-width: 520px;
+  }
+
+  .hero-subtitle-muted {
+    margin-bottom: clamp(10px, 1.2vw, 18px);
+  }
+
+  /* Horizontal CTA row on desktop */
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(12px, 1.3vw, 20px);
+    margin-top: clamp(22px, 2.4vw, 34px);
+  }
+
+  .cta-btn {
+    height: clamp(42px, 3.4vw, 52px);
+    padding-inline: clamp(22px, 2vw, 32px);
+    font-size: clamp(13px, 1.05vw, 15.5px);
+  }
+
+  .cta-btn--call {
+    min-width: clamp(128px, 10vw, 162px);
+  }
+
+  .cta-btn--whatsapp {
+    min-width: clamp(168px, 14vw, 224px);
+  }
+
+  /* Scaled giant S + Shiv + hankar lockup */
+  .hero-lockup {
+    height: clamp(270px, 30vw, 440px);
+    margin-top: clamp(14px, 2vh, 28px);
+    max-width: 640px;
+    margin-left: clamp(8px, 3vw, 56px);
+  }
+
+  .lockup-big-s {
+    left: clamp(-6px, 0.8vw, 18px);
+    top: clamp(-8px, 0.5vw, 12px);
+    font-size: clamp(250px, 26vw, 410px);
+  }
+
+  .lockup-shiv {
+    left: clamp(150px, 16vw, 250px);
+    right: auto;
+    top: clamp(74px, 7.6vw, 128px);
+    font-size: clamp(54px, 5.4vw, 88px);
+  }
+
+  .lockup-line--shiv {
+    left: clamp(190px, 20vw, 310px);
+    right: auto;
+    top: clamp(128px, 13.4vw, 220px);
+    width: clamp(38px, 4vw, 64px);
+  }
+
+  .lockup-line--top {
+    left: clamp(140px, 14.5vw, 226px);
+    top: clamp(4px, 0.5vw, 10px);
+    width: clamp(34px, 3.2vw, 52px);
+  }
+
+  .lockup-line--mid {
+    left: clamp(-8px, 0vw, 4px);
+    top: clamp(166px, 17.5vw, 282px);
+    width: clamp(54px, 5.2vw, 84px);
+  }
+
+  .lockup-hankar {
+    left: clamp(82px, 8.6vw, 142px);
+    right: auto;
+    bottom: clamp(26px, 2.8vw, 48px);
+    font-size: clamp(60px, 6.2vw, 102px);
+    text-align: left;
+  }
+
+  .lockup-tagline {
+    left: clamp(12px, 2vw, 32px);
+    right: auto;
+    bottom: clamp(2px, 0.4vw, 8px);
+    font-size: clamp(12px, 1vw, 15px);
+    text-align: left;
+  }
+
+  /* Shooting star travel across wide hero panel */
+  @keyframes heroStreak {
+    0%,
+    80% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(22deg);
+    }
+    84% {
+      opacity: 0.7;
+    }
+    94% {
+      opacity: 0;
+      transform: translate3d(52vw, 20vw, 0) rotate(22deg);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Right panel: clean 2x2 B&W collage matching desktop mockup */
+  .hero-right {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .hero-photo-item:nth-child(5) {
+    display: none;
+  }
+
+  /* Clean repeating scalloped bubble edge (left: #070707 into #f5f5f5, right: #f5f5f5 into photos) */
+  .hero-bubble-edge {
+    grid-template-columns: 1fr 1fr;
+    margin-top: -28px;
+    height: 36px;
+    position: relative;
+  }
+
+  .hero-bubble-edge img {
+    display: none;
+  }
+
+  .hero-bubble-edge::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cpath d='M0 0 H120 V14 C102 14 96 32 76 32 C56 32 50 10 34 10 C18 10 14 14 0 14 Z' fill='%23070707'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 120px 36px;
+    background-position: left top;
+  }
+
+  .hero-bubble-edge::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: -8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cpath d='M0 36 H120 V22 C102 22 96 6 76 6 C56 6 50 26 34 26 C18 26 14 22 0 22 Z' fill='%23f5f5f5'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 120px 36px;
+    background-position: left bottom;
+  }
+
+  /* ------------------------------------------------------------------------
+     Floating Action Buttons (Hi + Whatsapp pill side-by-side at bottom right)
+     ------------------------------------------------------------------------ */
+  .floating-actions {
+    right: clamp(20px, 3vw, 44px);
+    bottom: clamp(20px, 2.8vw, 34px);
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .fab--lang {
+    width: clamp(50px, 4vw, 60px);
+    height: clamp(50px, 4vw, 60px);
+    font-size: clamp(15px, 1.15vw, 18px);
+    border-radius: 16px;
+  }
+
+  .fab--wp {
+    width: auto;
+    min-width: clamp(148px, 12.2vw, 188px);
+    height: clamp(50px, 4vw, 60px);
+    padding-inline: clamp(22px, 2.2vw, 32px);
+    flex-direction: row;
+    gap: 10px;
+    border-radius: 16px;
+  }
+
+  .fab-wp-icon {
+    width: clamp(18px, 1.5vw, 22px);
+    height: clamp(18px, 1.5vw, 22px);
+  }
+
+  .fab--wp .fab-wp-label--short {
+    display: none;
+  }
+
+  .fab--wp .fab-wp-label--full {
+    display: inline;
+    font-size: clamp(13.5px, 1.05vw, 15.5px);
+    font-weight: 500;
+    letter-spacing: 0.015em;
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 2: Services (#F5F5F5 — generous desktop canvas)
+     ------------------------------------------------------------------------ */
+  .services {
+    padding-top: clamp(48px, 5vw, 84px);
+    padding-bottom: clamp(36px, 4vw, 64px);
+  }
+
+  @keyframes serviceStreak {
+    0%,
+    70% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(22deg);
+    }
+    78% {
+      opacity: 0.72;
+    }
+    94% {
+      opacity: 0;
+      transform: translate3d(110vw, 32vw, 0) rotate(22deg);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .services-pair {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: clamp(40px, 6vw, 96px);
+    min-height: clamp(280px, 28vw, 410px);
+    align-items: center;
+  }
+
+  .service-decor-wrap {
+    margin-top: clamp(-30px, -3vw, -12px);
+    margin-left: clamp(24px, 4vw, 72px);
+  }
+
+  .service-decor {
+    width: clamp(200px, 19vw, 276px);
+    height: clamp(200px, 19vw, 276px);
+    border-radius: clamp(28px, 2.8vw, 40px);
+    padding-left: clamp(24px, 2.4vw, 36px);
+  }
+
+  .service-decor-title {
+    font-size: clamp(24px, 2.2vw, 33px);
+  }
+
+  .service-icon-confetti {
+    width: clamp(28px, 2.6vw, 38px);
+    height: clamp(28px, 2.6vw, 38px);
+  }
+
+  .service-catering-wrap {
+    margin-top: clamp(70px, 7vw, 120px);
+    margin-right: clamp(20px, 4vw, 72px);
+  }
+
+  .service-catering {
+    width: clamp(216px, 21vw, 300px);
+    height: clamp(216px, 21vw, 300px);
+  }
+
+  .service-icon-cutlery {
+    width: clamp(34px, 3.2vw, 48px);
+    height: clamp(34px, 3.2vw, 48px);
+  }
+
+  .service-catering-title {
+    font-size: clamp(22px, 2vw, 30px);
+  }
+
+  .service-planning {
+    max-width: 1020px;
+    margin: clamp(-10px, -1vw, 12px) auto 0;
+    padding-inline: clamp(24px, 4vw, 48px);
+    padding-top: 24px;
+  }
+
+  .planning-label {
+    padding-left: clamp(80px, 12vw, 172px);
+    margin-bottom: clamp(-110px, -10.5vw, -64px);
+  }
+
+  .planning-title {
+    font-size: clamp(22px, 2.2vw, 32px);
+  }
+
+  .planning-title--indent {
+    padding-left: clamp(120px, 13vw, 190px);
+  }
+
+  .service-icon-grill {
+    width: clamp(22px, 2.1vw, 30px);
+    height: clamp(22px, 2.1vw, 30px);
+  }
+
+  .planning-extra-lines {
+    max-width: 1020px;
+    margin-inline: auto;
+    height: 24px;
+  }
+
+  .ground-dash--1 {
+    left: 2%;
+    width: clamp(110px, 12vw, 180px);
+  }
+
+  .ground-dash--2 {
+    right: 6%;
+    left: auto;
+    width: clamp(48px, 6vw, 84px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 3: Glimpses Of Our Work (spacious wide bento grid)
+     ------------------------------------------------------------------------ */
+  .glimpses-header {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding: clamp(44px, 4.6vw, 72px) var(--desk-pad-x) clamp(24px, 2.6vw, 40px);
+  }
+
+  .glimpses-title {
+    font-size: clamp(28px, 2.8vw, 42px);
+    padding-bottom: 12px;
+  }
+
+  .glimpses-title::after {
+    width: clamp(160px, 16vw, 240px);
+    height: 1.5px;
+  }
+
+  .glimpses-subtitle {
+    margin-top: 14px;
+    font-size: clamp(15px, 1.3vw, 20px);
+  }
+
+  .glimpses-row--1 {
+    grid-template-columns: 60fr 40fr;
+    height: clamp(260px, 27vw, 420px);
+  }
+
+  .glimpses-row--2 {
+    height: clamp(300px, 31vw, 490px);
+  }
+
+  .glimpses-row--3 {
+    grid-template-columns: 38fr 62fr;
+    height: clamp(250px, 26vw, 400px);
+  }
+
+  .glimpses-row--4 {
+    grid-template-columns: 68fr 32fr;
+    height: clamp(300px, 32vw, 500px);
+  }
+
+  .gallery-icon-stage {
+    width: clamp(72px, 6.8vw, 100px);
+    height: clamp(72px, 6.8vw, 100px);
+  }
+
+  .gallery-rot-icon {
+    width: clamp(32px, 3vw, 44px);
+    height: clamp(32px, 3vw, 44px);
+  }
+
+  .gallery-rot-icon--tent {
+    width: clamp(40px, 3.6vw, 52px);
+    height: clamp(28px, 2.6vw, 38px);
+  }
+
+  .gallery-tile-label {
+    font-size: clamp(19px, 1.7vw, 26px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 4: Tagline Quote (#F5F5F5)
+     ------------------------------------------------------------------------ */
+  .tagline-section {
+    padding: clamp(64px, 7.5vw, 118px) var(--desk-pad-x);
+  }
+
+  .tagline-quote-box {
+    max-width: 940px;
+    margin-inline: auto;
+    padding: clamp(36px, 4vw, 56px) clamp(48px, 6vw, 92px);
+  }
+
+  .quote-mark {
+    font-size: clamp(86px, 8vw, 132px);
+  }
+
+  .quote-mark--open {
+    left: 0;
+    top: 12px;
+  }
+
+  .quote-mark--close {
+    right: 0;
+    bottom: -10px;
+  }
+
+  .tagline-text {
+    font-size: clamp(23px, 2.5vw, 38px);
+    line-height: 1.48;
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 5: Info Grid (full-width 2x2 architectural bands)
+     ------------------------------------------------------------------------ */
+  .info-row--top {
+    grid-template-columns: 34fr 66fr;
+    height: clamp(220px, 21vw, 330px);
+  }
+
+  .info-row--bottom {
+    grid-template-columns: 66fr 34fr;
+    height: clamp(180px, 17vw, 260px);
+  }
+
+  .info-brand-s {
+    left: clamp(24px, 4vw, 68px);
+    top: 50%;
+    transform: translateY(-54%);
+    font-size: clamp(138px, 13.5vw, 200px);
+  }
+
+  .info-brand-shiv {
+    left: clamp(128px, 12.6vw, 198px);
+    right: auto;
+    top: 26%;
+    font-size: clamp(34px, 3.2vw, 48px);
+  }
+
+  .info-brand-line {
+    left: clamp(18px, 2.2vw, 38px);
+    top: 56%;
+    width: clamp(32px, 3.2vw, 50px);
+  }
+
+  .info-brand-hankar {
+    left: clamp(92px, 9.6vw, 152px);
+    right: auto;
+    bottom: 16%;
+    font-size: clamp(38px, 3.6vw, 56px);
+    text-align: left;
+  }
+
+  .info-tile-timings {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 clamp(32px, 4.5vw, 72px);
+  }
+
+  .info-tile-label {
+    font-size: clamp(16px, 1.4vw, 22px);
+    margin-bottom: 6px;
+  }
+
+  .info-tile-value {
+    font-size: clamp(28px, 2.9vw, 46px);
+  }
+
+  .info-campfire {
+    right: clamp(18px, 3vw, 48px);
+    bottom: 0;
+    width: clamp(190px, 19vw, 290px);
+  }
+
+  .info-tile-days {
+    padding-inline: clamp(36px, 5vw, 84px);
+  }
+
+  .info-tree {
+    right: clamp(28px, 5vw, 84px);
+    width: clamp(82px, 8vw, 126px);
+  }
+
+  .info-pin-icon {
+    width: clamp(38px, 3.6vw, 56px);
+    height: clamp(38px, 3.6vw, 56px);
+  }
+
+  .info-open-status {
+    font-size: clamp(24px, 2.4vw, 38px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 6 & 7: Side-by-Side Enquiry Card + Tall Rounded Map
+     ------------------------------------------------------------------------ */
+  .map-footer-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    background-color: var(--color-services-bg);
+  }
+
+  .enquiry-section {
+    grid-column: 1;
+    padding: clamp(56px, 6vw, 96px) 0 clamp(56px, 6vw, 96px) var(--desk-pad-x);
+    background-color: transparent;
+  }
+
+  .enquiry-heading-wrap {
+    padding-inline: 0;
+    margin-bottom: clamp(28px, 3vw, 46px);
+  }
+
+  .enquiry-heading {
+    font-size: clamp(32px, 3.3vw, 52px);
+    line-height: 1.24;
+  }
+
+  .enquiry-form {
+    padding-inline: 0;
+    z-index: 2;
+  }
+
+  .enquiry-card {
+    border-radius: clamp(24px, 2.4vw, 34px);
+    padding: clamp(28px, 2.8vw, 40px);
+    padding-bottom: clamp(88px, 8vw, 112px);
+    margin-bottom: 0;
+    margin-right: clamp(-64px, -5.5vw, -36px);
+    min-height: clamp(260px, 25vw, 360px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.14);
+  }
+
+  .enquiry-placeholder {
+    left: clamp(28px, 2.8vw, 40px);
+    top: clamp(28px, 2.8vw, 40px);
+    font-size: clamp(19px, 1.7vw, 26px);
+  }
+
+  .enquiry-textarea {
+    min-height: clamp(140px, 14vw, 220px);
+    font-size: clamp(16px, 1.3vw, 19px);
+    padding-right: clamp(72px, 6.5vw, 96px);
+  }
+
+  .enquiry-submit {
+    right: clamp(-14px, -1vw, -4px);
+    bottom: clamp(20px, 2.2vw, 32px);
+    z-index: 6;
+    height: clamp(48px, 4vw, 60px);
+    min-width: clamp(164px, 14vw, 214px);
+    font-size: clamp(14.5px, 1.2vw, 18px);
+  }
+
+  /* Map sits to the right, unpinned on desktop, slightly taller & overlapping */
+  .map-section {
+    position: relative;
+    top: auto;
+    grid-column: 2;
+    z-index: 3;
+    padding: clamp(92px, 11vw, 170px) var(--desk-pad-x) clamp(56px, 6vw, 96px) clamp(12px, 2vw, 24px);
+  }
+
+  .map-card {
+    height: clamp(360px, 34vw, 500px);
+    border-radius: clamp(26px, 2.6vw, 38px);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.18);
+  }
+
+  /* ------------------------------------------------------------------------
+     Section 8: Footer (full-width spanning under both enquiry & map columns)
+     ------------------------------------------------------------------------ */
+  .site-footer {
+    grid-column: 1 / -1;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.22);
+  }
+
+  .footer-contact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "heading heading"
+      "info cta"
+      "lines lines";
+    align-items: end;
+    gap: clamp(18px, 2vw, 28px) clamp(24px, 4vw, 64px);
+    padding: clamp(44px, 4.8vw, 72px) var(--desk-pad-x) clamp(28px, 3vw, 44px);
+  }
+
+  .footer-heading {
+    grid-area: heading;
+    font-size: clamp(30px, 3vw, 46px);
+    margin-bottom: 0;
+  }
+
+  .footer-confetti-icon {
+    width: clamp(30px, 2.8vw, 42px);
+    height: clamp(30px, 2.8vw, 42px);
+  }
+
+  .footer-info-list {
+    grid-area: info;
+    margin-bottom: 0;
+    gap: 12px;
+  }
+
+  .footer-info-link {
+    font-size: clamp(14.5px, 1.2vw, 18px);
+  }
+
+  .footer-info-icon {
+    width: clamp(17px, 1.4vw, 20px);
+    height: clamp(17px, 1.4vw, 20px);
+  }
+
+  .footer-cta-row {
+    grid-area: cta;
+    margin-bottom: 0;
+    gap: 16px;
+  }
+
+  .footer-btn {
+    flex: 0 0 auto;
+    height: clamp(42px, 3.6vw, 50px);
+    padding-inline: clamp(22px, 2vw, 32px);
+    font-size: clamp(13px, 1.05vw, 15px);
+  }
+
+  .footer-deco-lines {
+    grid-area: lines;
+    height: 22px;
+  }
+
+  .footer-deco-line--2 {
+    left: 44%;
+  }
+
+  .footer-deco-line--3 {
+    left: 68%;
+  }
+
+  /* Closing brand illustration block (#F5F5F5) */
+  .footer-brand-art {
+    height: clamp(230px, 24vw, 360px);
+  }
+
+  .footer-script-shiv {
+    left: var(--desk-pad-x);
+    top: clamp(26px, 3vw, 52px);
+    font-size: clamp(66px, 6.4vw, 108px);
+  }
+
+  .footer-script-shiv::after {
+    width: clamp(32px, 3.2vw, 52px);
+    height: 2px;
+  }
+
+  .footer-tent-svg {
+    left: 34%;
+    top: clamp(18px, 2.4vw, 42px);
+    width: clamp(160px, 17vw, 260px);
+  }
+
+  .footer-script-shankar {
+    left: var(--desk-pad-x);
+    bottom: clamp(34px, 3.8vw, 64px);
+    font-size: clamp(84px, 8.6vw, 146px);
+  }
+
+  .footer-tree-svg {
+    right: var(--desk-pad-x);
+    bottom: 0;
+    width: clamp(110px, 11vw, 180px);
+  }
+
+  .footer-ground-line--left {
+    left: var(--desk-pad-x);
+    bottom: clamp(20px, 2.4vw, 36px);
+    width: clamp(180px, 18vw, 280px);
+  }
+
+  .footer-ground-line--right {
+    right: calc(var(--desk-pad-x) + 120px);
+    bottom: clamp(22px, 2.6vw, 40px);
+    width: clamp(120px, 12vw, 200px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Slide-In Navigation Menu on Desktop
+     ------------------------------------------------------------------------ */
+  .menu-viewport {
+    top: var(--desk-header-h);
+    left: 0;
+    transform: none;
+    max-width: none;
+    width: 100%;
+  }
+
+  .menu-overlay {
+    padding-inline: var(--desk-pad-x);
+  }
+
+  .menu-link {
+    font-size: clamp(24px, 2.2vw, 34px);
+  }
+
+  .menu-trident {
+    width: clamp(140px, 13vw, 210px);
+    right: var(--desk-pad-x);
+  }
+}

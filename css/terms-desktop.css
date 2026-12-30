@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Terms & Conditions)
+   Loads after css/caterer-desktop.css; zero changes to mobile/portrait tablet.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  .terms-intro {
+    max-width: 920px;
+    margin-inline: auto;
+    padding: clamp(52px, 5.5vw, 84px) var(--cat-desk-pad-x) clamp(32px, 3.2vw, 48px);
+  }
+
+  .terms-title {
+    font-size: clamp(46px, 4.5vw, 68px);
+    white-space: nowrap;
+  }
+
+  .terms-subtitle {
+    font-size: clamp(19px, 1.55vw, 23px);
+    margin-bottom: 14px;
+  }
+
+  .terms-intro-copy {
+    font-size: clamp(15px, 1.2vw, 17.5px);
+    line-height: 1.65;
+    max-width: 760px;
+  }
+
+  .terms-list-section {
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 0 var(--cat-desk-pad-x) 16px;
+  }
+
+  .term-item {
+    padding-top: clamp(22px, 2.2vw, 28px);
+    padding-bottom: clamp(22px, 2.2vw, 28px);
+  }
+
+  .term-trigger {
+    border-radius: 8px;
+    padding: 4px 6px;
+    transition: background-color 180ms ease;
+  }
+
+  .term-trigger:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+
+  .term-num {
+    font-size: clamp(18px, 1.45vw, 22px);
+  }
+
+  .term-heading {
+    font-size: clamp(19px, 1.55vw, 23px);
+  }
+
+  .term-arrow {
+    width: 30px;
+    height: 16px;
+  }
+
+  .term-body {
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.65;
+    padding: 16px 6px 6px;
+    max-width: 74ch;
+  }
+
+  .terms-pin-tail {
+    padding: clamp(36px, 3.8vw, 56px) max(var(--cat-desk-pad-x), calc((100vw - 920px) / 2 + var(--cat-desk-pad-x))) clamp(56px, 5.5vw, 84px);
+  }
+
+  .terms-thankyou-title {
+    font-size: clamp(36px, 3.2vw, 48px);
+    margin-bottom: 10px;
+  }
+
+  .terms-thankyou-text {
+    font-size: clamp(15px, 1.2vw, 17px);
+    max-width: 68ch;
+  }
+
+  .terms-fab-bar .caterer-fab--contact {
+    min-width: clamp(164px, 13vw, 200px);
+    max-width: none;
+  }
+
+  html[lang="hi"] .terms-title {
+    font-size: clamp(42px, 4vw, 60px);
+  }
+}

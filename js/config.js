@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
   whatsappNumber: "910000000000", // digits only, with country code (no + or spaces)
   whatsappMessage: "Hello Shiv Shankar Tent House, I would like to enquire about tent rental & event services.",
   email: "tentrentalsupply@gmail.com",
-  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=25.2229095,75.8303334",
+  googleMapsUrl: "https://maps.app.goo.gl/NguFEu75Vr39JoX39",
 
   // Enquiry form (Web3Forms) — paste your access key below when ready
   enquiry: {

@@ -215,6 +215,15 @@
   background-color: #d6d6d6;
 }
 
+.caterer-g-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .caterer-g-tile img {
   position: absolute;
   inset: 0;

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Caterer Items)
+   Strictly scoped to PC, laptop & horizontal tablet views.
+   Mobile and vertical/portrait tablet views remain 100% untouched.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  :root {
+    --shell-max: 100vw;
+    --shell-w: 100vw;
+    --px: 1px;
+    --cat-desk-header-h: clamp(76px, 6vw, 102px);
+    --cat-desk-pad-x: clamp(32px, 5vw, 84px);
+    --cat-desk-max: 1180px;
+  }
+
+  .page-shell,
+  .caterer-shell {
+    max-width: none;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Fixed Header (matches homepage desktop header, crisp dark over light page)
+     ------------------------------------------------------------------------ */
+  .site-header {
+    left: 0;
+    transform: translate3d(0, 0, 0);
+    max-width: none;
+    width: 100%;
+    height: var(--cat-desk-header-h);
+    grid-template-columns: 1fr 1fr;
+    background-color: rgba(11, 11, 11, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .site-header.is-hidden {
+    transform: translate3d(0, -105%, 0);
+  }
+
+  .header-logo-link {
+    padding-left: var(--cat-desk-pad-x);
+  }
+
+  .header-logo {
+    width: clamp(68px, 5.6vw, 90px);
+  }
+
+  .header-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 0.9vw, 14px);
+    padding: 6px var(--cat-desk-pad-x) 6px 16px;
+  }
+
+  .header-brand-shiv {
+    align-self: center;
+    margin-left: 0;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.15;
+  }
+
+  .header-brand-shiv::after {
+    display: none;
+  }
+
+  .header-brand-shankar {
+    margin-top: 0;
+    margin-left: 0;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.15;
+  }
+
+  .header-brand-shankar::after {
+    right: 0;
+    bottom: -2px;
+    width: 72%;
+  }
+
+  .caterer-main {
+    padding-top: var(--cat-desk-header-h);
+  }
+
+  /* ------------------------------------------------------------------------
+     Intro Block
+     ------------------------------------------------------------------------ */
+  .caterer-intro {
+    max-width: var(--cat-desk-max);
+    margin-inline: auto;
+    padding: clamp(52px, 5.5vw, 84px) var(--cat-desk-pad-x) clamp(28px, 3vw, 44px);
+  }
+
+  .caterer-title {
+    font-size: clamp(50px, 4.8vw, 72px);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .caterer-title::after {
+    left: 8px;
+    width: clamp(130px, 12vw, 180px);
+    height: 2.5px;
+  }
+
+  .caterer-subtitle {
+    font-size: clamp(17px, 1.45vw, 22px);
+    max-width: 680px;
+    line-height: 1.5;
+  }
+
+  /* ------------------------------------------------------------------------
+     21-Item Checklist — Clean 2-Column Responsive Grid on Desktop
+     ------------------------------------------------------------------------ */
+  .caterer-list-section {
+    max-width: var(--cat-desk-max);
+    margin-inline: auto;
+    padding: clamp(12px, 1.6vw, 24px) var(--cat-desk-pad-x) clamp(64px, 6.5vw, 100px);
+  }
+
+  .caterer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(36px, 4.8vw, 76px);
+    row-gap: 4px;
+  }
+
+  .caterer-row::after {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.24);
+  }
+
+  .caterer-item-btn {
+    min-height: clamp(62px, 5vw, 72px);
+    padding: 16px 10px;
+    gap: 16px;
+    border-radius: 10px;
+    transition: background-color 180ms ease, transform 150ms var(--ease-smooth);
+  }
+
+  .caterer-item-btn:hover {
+    background-color: rgba(0, 0, 0, 0.035);
+  }
+
+  .caterer-item-name {
+    font-size: clamp(16.5px, 1.3vw, 19.5px);
+  }
+
+  .caterer-item-rate {
+    font-size: clamp(15.5px, 1.2vw, 18px);
+  }
+
+  .caterer-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+  }
+
+  .caterer-tick {
+    width: 27px;
+    height: 27px;
+    left: 1px;
+    bottom: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sticky Gallery Preview Bento Grid + View Gallery Bar
+     ------------------------------------------------------------------------ */
+  .caterer-g-row--1 {
+    grid-template-columns: 38fr 62fr;
+    height: clamp(240px, 26vw, 400px);
+  }
+
+  .caterer-g-row--2 {
+    height: clamp(290px, 30vw, 460px);
+  }
+
+  .caterer-g-row--3 {
+    grid-template-columns: 62fr 38fr;
+    height: clamp(250px, 26vw, 400px);
+  }
+
+  .caterer-view-gallery-bar {
+    padding: clamp(22px, 2.4vw, 34px) var(--cat-desk-pad-x) clamp(32px, 3.2vw, 48px);
+  }
+
+  .caterer-view-gallery-btn {
+    height: clamp(46px, 3.6vw, 54px);
+    padding-inline: clamp(26px, 2.4vw, 36px);
+    font-size: clamp(15.5px, 1.2vw, 18px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Custom Two-Tone Footer (Wide Desktop Layout)
+     ------------------------------------------------------------------------ */
+  .caterer-footer-top {
+    padding: clamp(48px, 5vw, 76px) var(--cat-desk-pad-x) clamp(44px, 4.4vw, 66px);
+    min-height: clamp(250px, 23vw, 340px);
+  }
+
+  .caterer-footer-heading {
+    font-size: clamp(30px, 3vw, 46px);
+    margin-bottom: clamp(28px, 2.8vw, 42px);
+  }
+
+  .caterer-footer-confetti {
+    width: clamp(28px, 2.6vw, 40px);
+    height: clamp(28px, 2.6vw, 40px);
+  }
+
+  .caterer-footer-links {
+    gap: 10px;
+  }
+
+  .caterer-footer-link {
+    font-size: clamp(15px, 1.25vw, 18.5px);
+  }
+
+  .caterer-footer-campfire {
+    right: var(--cat-desk-pad-x);
+    bottom: -4px;
+    width: clamp(220px, 21vw, 310px);
+  }
+
+  .caterer-footer-bottom {
+    height: clamp(150px, 15vw, 220px);
+    padding-inline: var(--cat-desk-pad-x);
+  }
+
+  .caterer-footer-script {
+    font-size: clamp(46px, 4.6vw, 70px);
+  }
+
+  .caterer-footer-sub {
+    font-size: clamp(14px, 1.2vw, 17px);
+    padding-left: clamp(120px, 12vw, 186px);
+    margin-top: -2px;
+  }
+
+  .caterer-footer-tent {
+    right: var(--cat-desk-pad-x);
+    bottom: clamp(22px, 2.4vw, 34px);
+    width: clamp(150px, 15vw, 220px);
+  }
+
+  .caterer-footer-line--left {
+    left: var(--cat-desk-pad-x);
+    bottom: clamp(28px, 2.8vw, 40px);
+    width: clamp(140px, 14vw, 220px);
+  }
+
+  .caterer-footer-line--right {
+    right: calc(var(--cat-desk-pad-x) + 12px);
+    bottom: clamp(28px, 2.8vw, 40px);
+    width: clamp(72px, 7vw, 110px);
+  }
+
+  /* ------------------------------------------------------------------------
+     Fixed Bottom-Right Action Pills (View Cart + Contact Now)
+     Compact right-anchored pills instead of full-screen stretch
+     ------------------------------------------------------------------------ */
+  .caterer-fab-bar {
+    left: auto;
+    right: clamp(24px, 3vw, 48px);
+    bottom: clamp(22px, 2.8vw, 36px);
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding-inline: 0;
+    gap: 14px;
+  }
+
+  .caterer-fab {
+    flex: 0 0 auto;
+    height: clamp(50px, 4vw, 58px);
+    padding-inline: clamp(24px, 2.2vw, 34px);
+    font-size: clamp(14.5px, 1.1vw, 16.5px);
+  }
+
+  .caterer-fab--cart {
+    min-width: clamp(164px, 13vw, 200px);
+  }
+
+  .caterer-fab--contact {
+    min-width: clamp(164px, 13vw, 200px);
+    max-width: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Full-Width Slide-In Menu Below Desktop Header
+     ------------------------------------------------------------------------ */
+  .menu-viewport {
+    top: var(--cat-desk-header-h);
+    left: 0;
+    transform: none;
+    max-width: none;
+    width: 100%;
+  }
+
+  .menu-overlay {
+    padding-inline: var(--cat-desk-pad-x);
+  }
+
+  .menu-link {
+    font-size: clamp(24px, 2.2vw, 34px);
+  }
+
+  .menu-trident {
+    width: clamp(140px, 13vw, 210px);
+    right: var(--cat-desk-pad-x);
+  }
+
+  /* Hindi desktop tweaks */
+  html[lang="hi"] .caterer-title {
+    font-size: clamp(44px, 4.2vw, 64px);
+  }
+
+  html[lang="hi"] .caterer-footer-sub {
+    padding-left: clamp(72px, 7vw, 108px);
+  }
+}

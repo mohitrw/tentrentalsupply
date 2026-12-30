@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Event Planning)
+   Loads after css/caterer-desktop.css; zero changes to mobile/portrait tablet.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  .planning-cards-section {
+    max-width: var(--cat-desk-max);
+    margin-inline: auto;
+    padding: clamp(12px, 1.6vw, 24px) var(--cat-desk-pad-x) clamp(64px, 6.5vw, 100px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 2.4vw, 34px);
+    align-items: stretch;
+  }
+
+  .plan-card {
+    padding: clamp(30px, 3vw, 44px) clamp(26px, 2.6vw, 38px);
+    border-radius: clamp(20px, 2vw, 28px);
+    transition: transform 240ms var(--ease-smooth), box-shadow 240ms ease;
+  }
+
+  .plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Balance the 5th card neatly spanning full width with 2-column bullets */
+  .plan-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .plan-card:last-child .plan-card-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+
+  .plan-card-title {
+    font-size: clamp(22px, 2vw, 28px);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .plan-card-title::after {
+    width: clamp(72px, 7vw, 104px);
+    height: 1.6px;
+  }
+
+  .plan-card-intro {
+    font-size: clamp(14.5px, 1.15vw, 16.5px);
+    margin-bottom: 16px;
+    max-width: 68ch;
+  }
+
+  .plan-card-point {
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.5;
+  }
+
+  .planning-fab-bar .caterer-fab--contact {
+    min-width: clamp(164px, 13vw, 200px);
+    max-width: none;
+  }
+}

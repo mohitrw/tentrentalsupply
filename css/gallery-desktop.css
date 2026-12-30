@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Shiv Shankar Tent House — Desktop & Tablet Landscape Styles (Gallery Page)
+   Loads after css/caterer-desktop.css; zero changes to mobile/portrait tablet.
+   ========================================================================== */
+
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  .gallery-intro {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding: clamp(48px, 5vw, 76px) var(--cat-desk-pad-x) 0;
+  }
+
+  .gallery-title {
+    font-size: clamp(46px, 4.5vw, 68px);
+    max-width: 760px;
+    line-height: 1.08;
+    margin-bottom: 20px;
+  }
+
+  .gallery-title::after {
+    left: 6px;
+    width: clamp(140px, 13vw, 200px);
+  }
+
+  .gallery-caption {
+    font-size: clamp(17px, 1.4vw, 22px);
+    max-width: 680px;
+    line-height: 1.5;
+  }
+
+  .gallery-intro-tent {
+    width: clamp(150px, 14vw, 220px);
+    margin-right: clamp(24px, 6vw, 110px);
+    margin-top: clamp(-32px, -3vw, -12px);
+    margin-bottom: -24px;
+  }
+
+  .gallery-video-row {
+    height: clamp(320px, 34vw, 540px);
+  }
+
+  .gallery-video-badge {
+    left: 24px;
+    bottom: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+  }
+
+  .gallery-mid-band {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding: clamp(40px, 4.2vw, 64px) var(--cat-desk-pad-x);
+  }
+
+  .gallery-tile-btn:hover img {
+    transform: scale(1.03);
+  }
+
+  .gallery-fab-bar .caterer-fab--contact {
+    min-width: clamp(164px, 13vw, 200px);
+    max-width: none;
+  }
+
+  .gallery-lightbox-img {
+    max-width: min(1160px, 90vw);
+    max-height: 88vh;
+  }
+
+  .gallery-lightbox-close {
+    top: 28px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    font-size: 28px;
+  }
+}

@@ -20,6 +20,7 @@
   />
 
   <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/desktop.css" />
 </head>
 <body class="is-loading">
   <!-- ================================================================
@@ -467,44 +468,44 @@
         </div>
       </section>
 
-      <!-- Section 6: Enquiry ("Have an Event in Mind?") — separate so it never pins -->
-      <section class="enquiry-section" id="enquiry" aria-labelledby="enquiryHeading">
-        <div class="enquiry-heading-wrap reveal">
-          <h2 class="enquiry-heading" id="enquiryHeading">
-            <span class="enquiry-heading-sharp" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
-            <span class="enquiry-heading-blur" aria-hidden="true" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
-          </h2>
-        </div>
-
-        <form class="enquiry-form reveal" id="enquiryForm" style="--reveal-delay: 80ms" novalidate>
-          <!-- Single unified Email & Message card tucked behind the tall map -->
-          <div class="enquiry-card-wrap">
-            <div class="enquiry-card" id="enquiryCard">
-              <!-- Hidden honeypot anti-spam field for Web3Forms -->
-              <input type="checkbox" name="botcheck" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-              <label for="enquiryCombined" class="enquiry-placeholder" id="enquiryPlaceholder" data-i18n-html="enquiryPlaceholder">
-                Email &amp;<br />Message
-              </label>
-              <textarea
-                id="enquiryCombined"
-                name="message"
-                class="enquiry-textarea"
-                rows="3"
-                aria-label="Email and Message"
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="enquiry-submit" id="enquirySubmitBtn" data-i18n="sendMessage">
-              Send Message
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Sticky Map + Footer Slide-Over Reveal Stage (PRD 4.8) -->
+      <!-- Enquiry + Sticky Map + Footer Slide-Over Reveal Stage (PRD 4.8) -->
       <div class="map-footer-stage" id="mapFooterStage">
+        <!-- Section 6: Enquiry ("Have an Event in Mind?") — separate so it never pins -->
+        <section class="enquiry-section" id="enquiry" aria-labelledby="enquiryHeading">
+          <div class="enquiry-heading-wrap reveal">
+            <h2 class="enquiry-heading" id="enquiryHeading">
+              <span class="enquiry-heading-sharp" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
+              <span class="enquiry-heading-blur" aria-hidden="true" data-i18n-html="enquiryHeading">Have an Event in<br />Mind?</span>
+            </h2>
+          </div>
+
+          <form class="enquiry-form reveal" id="enquiryForm" style="--reveal-delay: 80ms" novalidate>
+            <!-- Single unified Email & Message card tucked behind the tall map -->
+            <div class="enquiry-card-wrap">
+              <div class="enquiry-card" id="enquiryCard">
+                <!-- Hidden honeypot anti-spam field for Web3Forms -->
+                <input type="checkbox" name="botcheck" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <label for="enquiryCombined" class="enquiry-placeholder" id="enquiryPlaceholder" data-i18n-html="enquiryPlaceholder">
+                  Email &amp;<br />Message
+                </label>
+                <textarea
+                  id="enquiryCombined"
+                  name="message"
+                  class="enquiry-textarea"
+                  rows="3"
+                  aria-label="Email and Message"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="enquiry-submit" id="enquirySubmitBtn" data-i18n="sendMessage">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </section>
+
         <!-- Section 7: Tall rounded Google Maps card (pins at bottom of viewport) -->
         <section class="map-section" id="mapSection" aria-label="Our Location">
           <div class="map-card reveal" style="--reveal-delay: 100ms">
@@ -519,7 +520,7 @@
 
             <!-- Sleek rounded pill matching "Find us" over cropped top-left corner -->
             <a
-              href="https://www.google.com/maps/search/?api=1&query=25.2229095,75.8303334"
+              href="https://maps.app.goo.gl/NguFEu75Vr39JoX39"
               target="_blank"
               rel="noopener noreferrer"
               class="map-open-btn"
@@ -743,7 +744,8 @@
       aria-label="Chat on WhatsApp"
     >
       <img src="./Illustrations/Icons/whatsapp.svg" alt="" class="fab-wp-icon" width="22" height="22" />
-      <span>Wp</span>
+      <span class="fab-wp-label--short">Wp</span>
+      <span class="fab-wp-label--full">WhatsApp</span>
     </button>
   </div>
 
@@ -803,7 +805,7 @@
         Open Shiv Shankar Tent House directions in Google Maps.
       </p>
       <a
-        href="https://www.google.com/maps/search/?api=1&query=25.2229095,75.8303334"
+        href="https://maps.app.goo.gl/NguFEu75Vr39JoX39"
         target="_blank"
         rel="noopener noreferrer"
         class="modal-primary-btn"

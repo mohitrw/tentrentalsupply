@@ -745,6 +745,15 @@ a {
   background-color: #181818;
 }
 
+.hero-photo-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .hero-photo {
   position: absolute;
   inset: 0;
@@ -1848,6 +1857,15 @@ a {
   background-color: #d8d8d8;
 }
 
+.glimpse-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 3;
+}
+
 .glimpse-img {
   position: absolute;
   inset: 0;
@@ -1906,6 +1924,15 @@ a {
   background-color: #151515;
 }
 
+.glimpse-video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .glimpse-video {
   position: absolute;
   inset: 0;
@@ -1919,6 +1946,7 @@ a {
   position: absolute;
   left: 50%;
   top: 50%;
+  z-index: 2;
   transform: translate(-50%, -50%);
   width: calc(40 * var(--px));
   height: calc(40 * var(--px));
@@ -2491,6 +2519,11 @@ a {
   font-weight: 500;
   font-size: calc(16 * var(--px));
   letter-spacing: 0.02em;
+}
+
+/* Hide full WhatsApp label on mobile (keep compact Wp pill untouched) */
+.fab--wp .fab-wp-label--full {
+  display: none;
 }
 
 /* Taller Wp button */

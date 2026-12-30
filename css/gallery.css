@@ -78,6 +78,15 @@
   background-color: #0b0b0b;
 }
 
+.gallery-video-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .gallery-video {
   position: absolute;
   inset: 0;
@@ -96,6 +105,7 @@
   position: absolute;
   left: calc(12 * var(--px));
   bottom: calc(10 * var(--px));
+  z-index: 2;
   padding: calc(3 * var(--px)) calc(9 * var(--px));
   border-radius: 999px;
   background: rgba(11, 11, 11, 0.58);
