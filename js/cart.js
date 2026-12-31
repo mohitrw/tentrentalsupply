@@ -237,9 +237,10 @@
         const lineTotal = formatTotal({ min: range.min * qty, max: range.max * qty });
         const rateLabel = isHi ? it.rateHi : it.rateEn;
         lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn}`);
-        lines.push(`   ${qty} × ${rateLabel} = ${lineTotal}`);
+        lines.push(`\u00A0\u00A0\u00A0\u00A0${qty} × ${rateLabel} = ${lineTotal}`);
+        lines.push("");
       });
-      lines.push(`   *${copy.total}: ${formatTotal(sumItems(group))}*`);
+      lines.push(`*${copy.total}: ${formatTotal(sumItems(group))}*`);
     };
 
     if (caterer.length) pushGroup(isHi ? "कैटरिंग का सामान" : "Caterer Items", caterer);
