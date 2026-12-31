@@ -2510,15 +2510,128 @@ a {
   outline-offset: 2px;
 }
 
-/* Square Hi button */
-.fab--lang {
+/* Reserved footprint slot so expanding button NEVER pushes the WhatsApp button */
+.fab-lang-slot {
+  position: relative;
+  width: calc(58 * var(--px));
   height: calc(58 * var(--px));
-  background-color: rgba(42, 42, 42, 0.9);
-  border: 2px solid #333333;
+  flex-shrink: 0;
+}
+
+/* Square EN/HI button — anchored bottom-right; grows UPWARD & LEFTWARD */
+.fab--lang {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(58 * var(--px));
+  height: calc(58 * var(--px));
+  background-color: rgba(42, 42, 42, 0.92);
+  border: 2px solid #3a3a3a;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: calc(16 * var(--px));
   letter-spacing: 0.02em;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    width 520ms var(--ease-smooth),
+    height 520ms var(--ease-smooth),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 380ms ease,
+    transform 180ms var(--ease-smooth);
+}
+
+.fab--lang.is-expanded,
+.fab--lang:focus-visible {
+  width: calc(214 * var(--px));
+  height: calc(88 * var(--px));
+  background-color: rgba(26, 26, 26, 0.96);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+@media (hover: hover) {
+  .fab--lang:hover {
+    width: calc(214 * var(--px));
+    height: calc(88 * var(--px));
+    background-color: rgba(26, 26, 26, 0.96);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  }
+}
+
+.fab-lang-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 180ms ease, transform 240ms var(--ease-smooth);
+}
+
+.fab-lang-expanded {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--px));
+  padding-inline: calc(14 * var(--px));
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition: opacity 220ms ease 60ms, transform 340ms var(--ease-smooth) 40ms;
+}
+
+.fab--lang.is-expanded .fab-lang-compact,
+.fab--lang:focus-visible .fab-lang-compact {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.fab--lang.is-expanded .fab-lang-expanded,
+.fab--lang:focus-visible .fab-lang-expanded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .fab--lang:hover .fab-lang-compact {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  .fab--lang:hover .fab-lang-expanded {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fab-lang-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: calc(15 * var(--px));
+  color: #f5f5f5;
+  line-height: 1.2;
+}
+
+.fab-lang-arrows {
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
+  color: rgba(245, 245, 245, 0.82);
+  flex-shrink: 0;
+}
+
+.fab-lang-hint {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: calc(10.5 * var(--px));
+  line-height: 1.25;
+  color: rgba(245, 245, 245, 0.68);
 }
 
 /* Hide full WhatsApp label on mobile (keep compact Wp pill untouched) */

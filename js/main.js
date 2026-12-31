@@ -5,11 +5,11 @@
   const i18n = window.SITE_I18N || {};
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let currentLang = "en";
+  let currentLang = "hi";
   try {
-    currentLang = localStorage.getItem("ssth_lang") === "hi" ? "hi" : "en";
+    currentLang = sessionStorage.getItem("ssth_lang") === "en" ? "en" : "hi";
   } catch (_) {
-    currentLang = "en";
+    currentLang = "hi";
   }
   const t = (key) => (i18n[currentLang] && i18n[currentLang][key]) || (i18n.en && i18n.en[key]) || "";
 
@@ -40,7 +40,16 @@
       }
 
       if (fabLangBtn) {
-        fabLangBtn.textContent = dict.fabLabel || (currentLang === "hi" ? "EN" : "Hi");
+        const compactEl = document.getElementById("fabLangCompact");
+        const labelText = dict.fabLabel || (currentLang === "hi" ? "EN" : "Hi");
+        if (compactEl) compactEl.textContent = labelText;
+        else fabLangBtn.textContent = labelText;
+        const hintEl = document.getElementById("fabLangHint");
+        if (hintEl) {
+          hintEl.textContent = currentLang === "hi"
+            ? "वेबसाइट की भाषा बदलें · Change language"
+            : "Change site language · भाषा बदलें";
+        }
         fabLangBtn.setAttribute("aria-label", dict.fabSwitchAria || "Switch language");
       }
 
@@ -480,7 +489,7 @@
       fabLangBtn.addEventListener("click", () => {
         const nextLang = currentLang === "hi" ? "en" : "hi";
         try {
-          localStorage.setItem("ssth_lang", nextLang);
+          sessionStorage.setItem("ssth_lang", nextLang);
         } catch (_) {}
         applyLanguage(nextLang);
       });
@@ -493,12 +502,31 @@
   function initFloatingButtons() {
     if (!floatingActions || !hero) return;
 
+    let hasPlayedLangIntro = false;
+    let expandTimer = null;
+    let collapseTimer = null;
+
+    const triggerLangIntro = () => {
+      if (hasPlayedLangIntro || !fabLangBtn || prefersReducedMotion) return;
+      hasPlayedLangIntro = true;
+      window.clearTimeout(expandTimer);
+      window.clearTimeout(collapseTimer);
+      expandTimer = window.setTimeout(() => {
+        if (!floatingActions.classList.contains("is-visible")) return;
+        fabLangBtn.classList.add("is-expanded");
+        collapseTimer = window.setTimeout(() => {
+          fabLangBtn.classList.remove("is-expanded");
+        }, 4000);
+      }, 320);
+    };
+
     const setVisible = (visible) => {
       floatingActions.classList.toggle("is-visible", visible);
       floatingActions.setAttribute("aria-hidden", String(!visible));
       const tabVal = visible ? "0" : "-1";
       if (fabLangBtn) fabLangBtn.setAttribute("tabindex", tabVal);
       if (fabWhatsappBtn) fabWhatsappBtn.setAttribute("tabindex", tabVal);
+      if (visible) triggerLangIntro();
     };
 
     if ("IntersectionObserver" in window) {

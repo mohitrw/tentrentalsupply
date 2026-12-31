@@ -86,7 +86,7 @@
   </main>
   <script>
     const isHi = (() => {
-      try { return localStorage.getItem("ssth_lang") === "hi"; } catch (_) { return false; }
+      try { return sessionStorage.getItem("ssth_lang") !== "en"; } catch (_) { return true; }
     })();
     const mapEn = {
       decoration: ["Event Decoration", "Wedding stages, mandaps, floral entrances, and custom decor themes are coming soon."],

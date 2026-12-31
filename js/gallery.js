@@ -4,11 +4,11 @@
   const config = window.SITE_CONFIG || {};
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let lang = "en";
+  let lang = "hi";
   try {
-    lang = localStorage.getItem("ssth_lang") === "hi" ? "hi" : "en";
+    lang = sessionStorage.getItem("ssth_lang") === "en" ? "en" : "hi";
   } catch (_) {
-    lang = "en";
+    lang = "hi";
   }
   document.documentElement.lang = lang;
 

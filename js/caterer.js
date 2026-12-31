@@ -33,12 +33,12 @@
     { id: "dhama", en: "Dhama", hi: "धामा", rateEn: "10/Day", rateHi: "10/दिन" }
   ];
 
-  // Saved language preference from homepage
-  let lang = "en";
+  // Default to Hindi on fresh open / tab reopen; persists during tab session
+  let lang = "hi";
   try {
-    lang = localStorage.getItem("ssth_lang") === "hi" ? "hi" : "en";
+    lang = sessionStorage.getItem("ssth_lang") === "en" ? "en" : "hi";
   } catch (_) {
-    lang = "en";
+    lang = "hi";
   }
   const isHi = lang === "hi";
   document.documentElement.lang = lang;

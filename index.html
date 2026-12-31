@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -725,15 +725,30 @@
        Floating Action Buttons (Hi + Wp) — hidden on hero, visible on scroll
        ================================================================ -->
   <div class="floating-actions" id="floatingActions" aria-label="Quick actions" aria-hidden="true">
-    <button
-      type="button"
-      class="fab fab--lang"
-      id="fabLangBtn"
-      tabindex="-1"
-      aria-label="Switch language to Hindi"
-    >
-      Hi
-    </button>
+    <div class="fab-lang-slot">
+      <button
+        type="button"
+        class="fab fab--lang"
+        id="fabLangBtn"
+        tabindex="-1"
+        aria-label="Switch language to English"
+      >
+        <span class="fab-lang-compact" id="fabLangCompact">EN</span>
+        <span class="fab-lang-expanded" aria-hidden="true">
+          <span class="fab-lang-pair">
+            <span>हिंदी</span>
+            <svg class="fab-lang-arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 10L3 6l4-4"/>
+              <path d="M3 6h14"/>
+              <path d="M17 14l4 4-4 4"/>
+              <path d="M21 18H7"/>
+            </svg>
+            <span>English</span>
+          </span>
+          <span class="fab-lang-hint" id="fabLangHint">भाषा बदलें · Change site language</span>
+        </span>
+      </button>
+    </div>
     <button
       type="button"
       class="fab fab--wp"
