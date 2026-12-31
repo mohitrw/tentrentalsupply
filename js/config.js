@@ -7,11 +7,33 @@ window.SITE_CONFIG = {
   shortName: "Shiv Shankar",
   tagline: "Tent Rental Supply",
 
-  // Replace these placeholders with your real details later
-  phoneDisplay: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
-  whatsappNumber: "910000000000", // digits only, with country code (no + or spaces)
-  whatsappMessage: "Hello Shiv Shankar Tent House, I would like to enquire about tent rental & event services.",
+  // Live contact details
+  phoneDisplay: "+91 96360 64920",
+  phoneHref: "tel:+919636064920",
+  whatsappNumber: "916350568581", // digits only, with country code (no + or spaces)
+  whatsappMessage: [
+    "Hello Shiv Shankar Tent House! 🙏",
+    "Thank you for reaching out — we're happy to help make your celebration memorable.",
+    "",
+    "How can we assist you today?",
+    "1. Book complete event planning & tent decoration",
+    "2. Rent catering utensils or event items",
+    "3. Check item availability & per-day rates",
+    "",
+    "Please reply with your event date & requirement!",
+    "",
+    "──────────────",
+    "",
+    "नमस्ते शिव शंकर टेंट हाउस! 🙏",
+    "संपर्क करने के लिए धन्यवाद — आपके समारोह को यादगार बनाने के लिए हम तैयार हैं।",
+    "",
+    "आज हम आपकी क्या मदद कर सकते हैं?",
+    "1. संपूर्ण इवेंट प्लानिंग और टेंट सजावट बुक करना",
+    "2. कैटरिंग का सामान या इवेंट आइटम्स किराये पर लेना",
+    "3. सामान की उपलब्धता और प्रति-दिन किराया जानना",
+    "",
+    "कृपया अपनी तारीख और आवश्यकता लिखकर भेजें!"
+  ].join("\n"),
   email: "tentrentalsupply@gmail.com",
   googleMapsUrl: "https://maps.app.goo.gl/NguFEu75Vr39JoX39",
 

@@ -209,43 +209,56 @@
     const { name, phone, address } = getCustomerDetails();
     const caterer = items.filter((it) => it.category === "caterer");
     const events = items.filter((it) => it.category === "event");
+    const divider = "──────────────────";
+
     const lines = [
+      isHi ? "🧾 *शिव शंकर टेंट हाउस — बुकिंग बिल*" : "🧾 *Shiv Shankar Tent House — Booking Bill*",
+      divider,
       isHi
-        ? "नमस्ते शिव शंकर टेंट हाउस, मुझे ये सामान किराए पर चाहिए:"
-        : "Hello Shiv Shankar Tent House, I would like to book the following items:"
+        ? "नमस्ते! मैं निम्नलिखित सामान किराये पर बुक करना चाहता/चाहती हूँ:"
+        : "Hello! I would like to book the following rental items:"
     ];
 
     if (name || phone || address) {
       lines.push(
         "",
-        isHi ? `नाम: ${name}` : `Name: ${name}`,
-        isHi ? `फ़ोन: ${phone}` : `Phone: ${phone}`,
-        isHi ? `पता: ${address}` : `Address: ${address}`
+        isHi ? "*ग्राहक विवरण:*" : "*Customer Details:*",
+        isHi ? `• नाम: ${name}` : `• Name: ${name}`,
+        isHi ? `• फ़ोन: ${phone}` : `• Phone: ${phone}`,
+        isHi ? `• पता: ${address}` : `• Address: ${address}`
       );
     }
 
-    if (caterer.length) {
-      lines.push("", isHi ? "— कैटरिंग का सामान —" : "— Caterer Items —");
-      caterer.forEach((it, i) => {
+    const pushGroup = (title, group) => {
+      lines.push("", `*${title}*`);
+      group.forEach((it, i) => {
         const qty = clampQty(it.qty);
-        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} × ${qty} (${isHi ? it.rateHi : it.rateEn})`);
+        const range = parseRateRange(it.rateEn || it.rateHi);
+        const lineTotal = formatTotal({ min: range.min * qty, max: range.max * qty });
+        const rateLabel = isHi ? it.rateHi : it.rateEn;
+        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn}`);
+        lines.push(`   ${qty} × ${rateLabel} = ${lineTotal}`);
       });
-      lines.push(`${copy.total}: ${formatTotal(sumItems(caterer))}`);
-    }
+      lines.push(`   *${copy.total}: ${formatTotal(sumItems(group))}*`);
+    };
 
-    if (events.length) {
-      lines.push("", isHi ? "— इवेंट आइटम्स —" : "— Event Items —");
-      events.forEach((it, i) => {
-        const qty = clampQty(it.qty);
-        lines.push(`${i + 1}. ${isHi ? it.nameHi : it.nameEn} × ${qty} (${isHi ? it.rateHi : it.rateEn})`);
-      });
-      lines.push(`${copy.total}: ${formatTotal(sumItems(events))}`);
-    }
+    if (caterer.length) pushGroup(isHi ? "कैटरिंग का सामान" : "Caterer Items", caterer);
+    if (events.length) pushGroup(isHi ? "इवेंट आइटम्स" : "Event Items", events);
 
     const grand = sumItems(items);
-    lines.push("", `${isHi ? "कुल अनुमानित राशि (प्रति दिन)" : "Estimated Grand Total (per day)"}: ${formatTotal(grand)}`);
+    lines.push(
+      "",
+      divider,
+      isHi
+        ? `*कुल अनुमानित राशि (प्रति दिन): ${formatTotal(grand)}*`
+        : `*Estimated Grand Total (per day): ${formatTotal(grand)}*`,
+      divider,
+      isHi
+        ? "कृपया उपलब्धता और अंतिम किराये की पुष्टि करें। धन्यवाद! 🙏"
+        : "Please confirm availability and final charges. Thank you! 🙏"
+    );
 
-    const num = config.whatsappNumber || "910000000000";
+    const num = config.whatsappNumber || "916350568581";
     return `https://wa.me/${num}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
