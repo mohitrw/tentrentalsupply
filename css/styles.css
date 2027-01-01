@@ -2544,8 +2544,8 @@ a {
 
 .fab--lang.is-expanded,
 .fab--lang:focus-visible {
-  width: calc(214 * var(--px));
-  height: calc(88 * var(--px));
+  width: calc(286 * var(--px));
+  height: calc(98 * var(--px));
   background-color: rgba(26, 26, 26, 0.96);
   border-color: rgba(255, 255, 255, 0.24);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
@@ -2553,8 +2553,8 @@ a {
 
 @media (hover: hover) {
   .fab--lang:hover {
-    width: calc(214 * var(--px));
-    height: calc(88 * var(--px));
+    width: calc(286 * var(--px));
+    height: calc(98 * var(--px));
     background-color: rgba(26, 26, 26, 0.96);
     border-color: rgba(255, 255, 255, 0.24);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
@@ -2575,8 +2575,8 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(5 * var(--px));
-  padding-inline: calc(14 * var(--px));
+  gap: calc(7 * var(--px));
+  padding-inline: calc(20 * var(--px));
   text-align: center;
   white-space: nowrap;
   opacity: 0;
